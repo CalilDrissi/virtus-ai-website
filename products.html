@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — VirtusAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@200,300,400,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav nav--scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+    <div class="nav__links">
+      <a href="products.html" aria-current="page">Products</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="developers.html">Developers</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="nav__cta">Get Started</a>
+    </div>
+    <div class="nav__hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="nav__mobile-menu" id="mobileMenu">
+    <a href="products.html">Products</a>
+    <a href="solutions.html">Solutions</a>
+    <a href="developers.html">Developers</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Get Started</a>
+  </div>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <p class="overline">Products</p>
+    <h1>AI that works for your business</h1>
+    <p>From foundation models to deployment infrastructure — everything you need to build, customize, and scale AI in production.</p>
+  </section>
+
+  <!-- The VirtusAI Platform -->
+  <section class="section">
+    <div class="page-content">
+      <div class="content-section">
+        <div class="content-grid reveal-up">
+          <div>
+            <h2>The VirtusAI Platform</h2>
+            <p>A single, unified platform for text generation, embeddings, search, classification, and multi-step reasoning — optimized for enterprise workloads.</p>
+            <div class="feature-list">
+              <div class="feature-list__item">
+                <div class="feature-list__bullet"></div>
+                <div class="feature-list__text">
+                  <h4>No cold starts</h4>
+                  <p>Models are always warm and ready to serve. Zero spin-up time means your applications respond instantly, every time.</p>
+                </div>
+              </div>
+              <div class="feature-list__item">
+                <div class="feature-list__bullet"></div>
+                <div class="feature-list__text">
+                  <h4>Auto-scaling</h4>
+                  <p>Handles traffic spikes without manual intervention. Scales from zero to thousands of requests per second seamlessly.</p>
+                </div>
+              </div>
+              <div class="feature-list__item">
+                <div class="feature-list__bullet"></div>
+                <div class="feature-list__text">
+                  <h4>Multi-region</h4>
+                  <p>Deploy globally with data residency controls. Run inference close to your users with built-in compliance for every region.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="code-block">
+            <pre><span class="cm"># One API, infinite possibilities</span>
+
+<span class="kw">from</span> virtus <span class="kw">import</span> Client
+
+co = Client(<span class="str">"YOUR_API_KEY"</span>)
+
+<span class="cm"># Generate text</span>
+response = co.<span class="fn">chat</span>(
+    model=<span class="str">"command-r-plus"</span>,
+    message=<span class="str">"Summarize the key risks"</span>,
+    documents=risk_reports
+)
+
+<span class="cm"># Embed for search</span>
+embeddings = co.<span class="fn">embed</span>(
+    texts=documents,
+    model=<span class="str">"embed-v4"</span>
+)</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Models -->
+  <section class="section">
+    <div class="page-content">
+      <div class="content-section" style="text-align:center;">
+        <h2 class="heading-lg reveal-up">Our Models</h2>
+        <div class="gold-divider" style="margin:1rem auto 2rem;"></div>
+      </div>
+
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+
+        <!-- Command R+ -->
+        <div class="product-card reveal-up">
+          <div class="product-card__image">
+            <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=760&h=400&fit=crop" alt="Command R+ — Flagship model visualization" loading="lazy">
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__tag">Flagship</span>
+            <h3 class="product-card__title">Command R+</h3>
+            <p class="product-card__desc">Our most capable model. Excels at complex reasoning, multi-step analysis, and retrieval-augmented generation across 23 languages.</p>
+            <div class="product-card__specs">
+              <div class="product-card__spec">
+                <span class="product-card__spec-label">Context</span>
+                <span class="product-card__spec-value">128K</span>
+              </div>
+              <div class="product-card__spec">
+                <span class="product-card__spec-label">Languages</span>
+                <span class="product-card__spec-value">23</span>
+              </div>
+              <div class="product-card__spec">
+                <span class="product-card__spec-label">Benchmark</span>
+                <span class="product-card__spec-value">94.2%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Command R -->
+        <div class="product-card reveal-up">
+          <div class="product-card__image">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=760&h=400&fit=crop" alt="Command R — Efficient model visualization" loading="lazy">
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__tag">Efficient</span>
+            <h3 class="product-card__title">Command R</h3>
+            <p class="product-card__desc">Optimized for production workloads. Lower latency, lower cost — without compromising quality where it matters most.</p>
+            <div class="product-card__specs">
+              <div class="product-card__spec">
+                <span class="product-card__spec-label">Context</span>
+                <span class="product-card__spec-value">128K</span>
+              </div>
+              <div class="product-card__spec">
+                <span class="product-card__spec-label">Latency</span>
+                <span class="product-card__spec-value">~200ms</span>
+              </div>
+              <div class="product-card__spec">
+                <span class="product-card__spec-label">Cost</span>
+                <span class="product-card__spec-value">60% less</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embed v4 -->
+        <div class="product-card reveal-up">
+          <div class="product-card__image">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=760&h=400&fit=crop" alt="Embed v4 — Embeddings model visualization" loading="lazy">
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__tag">Embeddings</span>
+            <h3 class="product-card__title">Embed v4</h3>
+            <p class="product-card__desc">State-of-the-art embeddings for semantic search, classification, and clustering. Supports text and image inputs.</p>
+            <div class="product-card__specs">
+              <div class="product-card__spec">
+                <span class="product-card__spec-label">Dimensions</span>
+                <span class="product-card__spec-value">1024</span>
+              </div>
+              <div class="product-card__spec">
+                <span class="product-card__spec-label">Modality</span>
+                <span class="product-card__spec-value">Text + Image</span>
+              </div>
+              <div class="product-card__spec">
+                <span class="product-card__spec-label">MTEB</span>
+                <span class="product-card__spec-value">#1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rerank -->
+        <div class="product-card reveal-up">
+          <div class="product-card__image">
+            <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?w=760&h=400&fit=crop" alt="Rerank — Relevance model visualization" loading="lazy">
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__tag">Relevance</span>
+            <h3 class="product-card__title">Rerank</h3>
+            <p class="product-card__desc">Dramatically improve search relevance by reordering results with deep semantic understanding of queries and documents.</p>
+            <div class="product-card__specs">
+              <div class="product-card__spec">
+                <span class="product-card__spec-label">MRR Gain</span>
+                <span class="product-card__spec-value">+40%</span>
+              </div>
+              <div class="product-card__spec">
+                <span class="product-card__spec-label">Latency</span>
+                <span class="product-card__spec-value">&lt;50ms</span>
+              </div>
+              <div class="product-card__spec">
+                <span class="product-card__spec-label">Throughput</span>
+                <span class="product-card__spec-value">1000/req</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Performance -->
+  <section class="section">
+    <div class="page-content">
+      <div class="content-section" style="text-align:center;">
+        <h2 class="heading-lg reveal-up">Performance</h2>
+        <div class="gold-divider" style="margin:1rem auto 2rem;"></div>
+      </div>
+
+      <div class="score-cards">
+        <div class="score-card reveal-up">
+          <div class="score-ring" data-score="94.2">
+            <svg viewBox="0 0 160 160">
+              <circle class="score-ring__bg" cx="80" cy="80" r="70"></circle>
+              <circle class="score-ring__fill" cx="80" cy="80" r="70"></circle>
+            </svg>
+            <span class="score-ring__value">94.2%</span>
+          </div>
+          <span class="score-card__label">Benchmark</span>
+          <span class="score-card__title">Accuracy</span>
+        </div>
+        <div class="score-card reveal-up">
+          <div class="score-ring" data-score="100">
+            <svg viewBox="0 0 160 160">
+              <circle class="score-ring__bg" cx="80" cy="80" r="70"></circle>
+              <circle class="score-ring__fill" cx="80" cy="80" r="70"></circle>
+            </svg>
+            <span class="score-ring__value">100%</span>
+          </div>
+          <span class="score-card__label">Data Protection</span>
+          <span class="score-card__title">Privacy</span>
+        </div>
+        <div class="score-card reveal-up">
+          <div class="score-ring" data-score="99.99">
+            <svg viewBox="0 0 160 160">
+              <circle class="score-ring__bg" cx="80" cy="80" r="70"></circle>
+              <circle class="score-ring__fill" cx="80" cy="80" r="70"></circle>
+            </svg>
+            <span class="score-ring__value">99.99%</span>
+          </div>
+          <span class="score-card__label">Platform Uptime</span>
+          <span class="score-card__title">Reliability</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="text-align:center;">
+    <div class="page-content reveal-up">
+      <h2 class="heading-lg">Ready to build?</h2>
+      <div class="gold-divider" style="margin:1rem auto 2rem;"></div>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <a href="developers.html" class="btn btn--primary">Get your API key</a>
+        <a href="contact.html" class="btn btn--outline">Talk to sales</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+        <p>Building the future of enterprise AI — private, secure, and customizable.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="command-r-plus.html">Command R+</a></li>
+          <li><a href="command-r.html">Command R</a></li>
+          <li><a href="embed-v4.html">Embed v4</a></li>
+          <li><a href="rerank.html">Rerank</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Solutions</h5>
+        <ul>
+          <li><a href="financial-services.html">Financial Services</a></li>
+          <li><a href="healthcare.html">Healthcare</a></li>
+          <li><a href="public-sector.html">Public Sector</a></li>
+          <li><a href="enterprise.html">Enterprise</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Developers</h5>
+        <ul>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="api-reference.html">API Reference</a></li>
+          <li><a href="sdks.html">SDKs</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 VirtusAI. All rights reserved.</span>
+      <div class="footer-bottom__links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="security.html">Security</a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="scripts/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDKs & Libraries — VirtusAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@200,300,400,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+<nav class="nav nav--scrolled" id="nav">
+  <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+  <div class="nav__links">
+    <a href="products.html">Products</a>
+    <a href="solutions.html">Solutions</a>
+    <a href="developers.html">Developers</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="nav__cta">Get Started</a>
+  </div>
+  <div class="nav__hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="nav__mobile-menu" id="mobileMenu">
+  <a href="products.html">Products</a>
+  <a href="solutions.html">Solutions</a>
+  <a href="developers.html">Developers</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Get Started</a>
+</div>
+
+<section class="page-header">
+  <p class="overline">Developers</p>
+  <h1>SDKs &amp; Libraries</h1>
+  <p>Official client libraries in your favorite language.</p>
+</section>
+
+<div class="page-content">
+
+  <!-- Python -->
+  <section class="section reveal-up">
+    <h2 class="heading-lg">Installation</h2>
+    <div class="gold-divider"></div>
+    <div class="content-section">
+      <p>Get started with VirtusAI in your preferred language. Each SDK provides idiomatic access to the full API surface, including chat, embed, rerank, and classify endpoints. All SDKs include automatic retries, streaming support, and comprehensive type definitions.</p>
+    </div>
+    <div class="content-grid">
+      <div class="content-section">
+        <h3>Python</h3>
+        <p>Our most popular SDK. Requires Python 3.8 or later. Includes full async support via <code>asyncio</code>, type hints for all request and response objects, and built-in integration with pandas DataFrames and NumPy arrays for embedding workflows.</p>
+      </div>
+      <div class="code-block">
+<pre><span class="cm"># Install via pip</span>
+pip install virtus-ai
+
+<span class="cm"># Or with optional async dependencies</span>
+pip install virtus-ai[async]
+
+<span class="cm"># Quick start</span>
+<span class="kw">from</span> virtus <span class="kw">import</span> Client
+
+co = Client(<span class="str">"YOUR_API_KEY"</span>)
+response = co.<span class="fn">chat</span>(
+    model=<span class="str">"command-r-plus"</span>,
+    message=<span class="str">"Hello from Python!"</span>
+)
+<span class="fn">print</span>(response.text)</pre>
+      </div>
+    </div>
+    <div class="content-grid">
+      <div class="content-section">
+        <h3>Node.js</h3>
+        <p>First-class TypeScript support with complete type definitions. Requires Node.js 18 or later. Features streaming via async iterators, automatic request validation, and built-in rate limit handling with configurable retry strategies.</p>
+      </div>
+      <div class="code-block">
+<pre><span class="cm">// Install via npm</span>
+npm install virtus-ai
+
+<span class="cm">// Or via yarn</span>
+yarn add virtus-ai
+
+<span class="cm">// Quick start</span>
+<span class="kw">import</span> { VirtusClient } <span class="kw">from</span> <span class="str">'virtus-ai'</span>;
+
+<span class="kw">const</span> co = <span class="kw">new</span> <span class="fn">VirtusClient</span>(<span class="str">'YOUR_API_KEY'</span>);
+<span class="kw">const</span> response = <span class="kw">await</span> co.<span class="fn">chat</span>({
+    model: <span class="str">'command-r-plus'</span>,
+    message: <span class="str">'Hello from Node.js!'</span>
+});
+console.<span class="fn">log</span>(response.text);</pre>
+      </div>
+    </div>
+    <div class="content-grid">
+      <div class="content-section">
+        <h3>Go</h3>
+        <p>Lightweight, idiomatic Go client with full context support for cancellation and timeouts. Zero external dependencies beyond the standard library. Includes connection pooling, automatic retries, and comprehensive error types for precise error handling.</p>
+      </div>
+      <div class="code-block">
+<pre><span class="cm">// Install via go get</span>
+go get github.com/virtusai/virtus-go
+
+<span class="cm">// Quick start</span>
+<span class="kw">package</span> main
+
+<span class="kw">import</span> (
+    <span class="str">"context"</span>
+    <span class="str">"fmt"</span>
+    virtus <span class="str">"github.com/virtusai/virtus-go"</span>
+)
+
+<span class="kw">func</span> <span class="fn">main</span>() {
+    client := virtus.<span class="fn">NewClient</span>(<span class="str">"YOUR_API_KEY"</span>)
+    resp, err := client.<span class="fn">Chat</span>(context.<span class="fn">Background</span>(), &virtus.ChatRequest{
+        Model:   <span class="str">"command-r-plus"</span>,
+        Message: <span class="str">"Hello from Go!"</span>,
+    })
+    <span class="kw">if</span> err != <span class="kw">nil</span> {
+        panic(err)
+    }
+    fmt.<span class="fn">Println</span>(resp.Text)
+}</pre>
+      </div>
+    </div>
+    <div class="content-grid">
+      <div class="content-section">
+        <h3>Java</h3>
+        <p>Enterprise-grade Java SDK built with builder patterns and fluent API design. Requires Java 11 or later. Features comprehensive logging via SLF4J, Spring Boot auto-configuration, and reactive streams support for non-blocking I/O.</p>
+      </div>
+      <div class="code-block">
+<pre><span class="cm">// Add to pom.xml</span>
+&lt;dependency&gt;
+    &lt;groupId&gt;<span class="str">com.virtusai</span>&lt;/groupId&gt;
+    &lt;artifactId&gt;<span class="str">virtus-java</span>&lt;/artifactId&gt;
+    &lt;version&gt;<span class="str">2.4.0</span>&lt;/version&gt;
+&lt;/dependency&gt;
+
+<span class="cm">// Or via Gradle</span>
+implementation <span class="str">'com.virtusai:virtus-java:2.4.0'</span>
+
+<span class="cm">// Quick start</span>
+<span class="kw">import</span> com.virtusai.VirtusClient;
+<span class="kw">import</span> com.virtusai.model.ChatResponse;
+
+VirtusClient client = VirtusClient.<span class="fn">builder</span>()
+    .<span class="fn">apiKey</span>(<span class="str">"YOUR_API_KEY"</span>)
+    .<span class="fn">build</span>();
+
+ChatResponse response = client.<span class="fn">chat</span>(ChatRequest.<span class="fn">builder</span>()
+    .<span class="fn">model</span>(<span class="str">"command-r-plus"</span>)
+    .<span class="fn">message</span>(<span class="str">"Hello from Java!"</span>)
+    .<span class="fn">build</span>());
+
+System.out.<span class="fn">println</span>(response.<span class="fn">getText</span>());</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Comparison -->
+  <section class="section reveal-up">
+    <h2 class="heading-lg">Feature Comparison</h2>
+    <div class="gold-divider"></div>
+    <div class="content-section">
+      <p>All four official SDKs provide complete API coverage. Here is a breakdown of platform-specific features and capabilities for each library.</p>
+    </div>
+    <div class="card-grid">
+      <div class="info-card">
+        <h3>Python</h3>
+        <p>Full async/await support via <code>AsyncClient</code>. Native pandas DataFrame output for embeddings. NumPy array integration. Jupyter notebook friendly with rich display. Automatic token counting. Supports Python 3.8 through 3.13.</p>
+      </div>
+      <div class="info-card">
+        <h3>Node.js</h3>
+        <p>Complete TypeScript type definitions. Streaming via async iterators and Node.js Readable streams. ESM and CommonJS support. Built-in request validation at compile time. Automatic retry with configurable backoff. Supports Node.js 18 and later.</p>
+      </div>
+      <div class="info-card">
+        <h3>Go</h3>
+        <p>Context-based cancellation and timeout support. Zero external dependencies. Connection pooling with configurable limits. Structured error types for <code>errors.Is</code> and <code>errors.As</code>. Full streaming via <code>io.Reader</code>. Supports Go 1.21 and later.</p>
+      </div>
+      <div class="info-card">
+        <h3>Java</h3>
+        <p>Builder pattern API for all request types. SLF4J logging integration. Spring Boot auto-configuration starter. Reactive streams via Project Reactor. OkHttp and Apache HttpClient backends. Supports Java 11 through 21.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community Libraries -->
+  <section class="section reveal-up">
+    <h2 class="heading-lg">Community Libraries</h2>
+    <div class="gold-divider"></div>
+    <div class="content-section">
+      <p>In addition to our official SDKs, the developer community has built and maintains client libraries for additional languages and frameworks. These are not officially supported but are actively used in production by many teams.</p>
+    </div>
+    <div class="feature-list">
+      <div class="feature-list__item">
+        <div class="feature-list__bullet"></div>
+        <div class="feature-list__text">
+          <h4>Rust — virtus-rs</h4>
+          <p>Community-maintained Rust client with async support via Tokio, strongly typed request/response models, and zero-copy deserialization. Maintained by the VirtusAI Developer Champions program.</p>
+        </div>
+      </div>
+      <div class="feature-list__item">
+        <div class="feature-list__bullet"></div>
+        <div class="feature-list__text">
+          <h4>Ruby — virtus-ruby</h4>
+          <p>Idiomatic Ruby gem with Rails integration, ActiveJob support for background embedding jobs, and Faraday-based HTTP with middleware support. Available on RubyGems.</p>
+        </div>
+      </div>
+      <div class="feature-list__item">
+        <div class="feature-list__bullet"></div>
+        <div class="feature-list__text">
+          <h4>C# / .NET — VirtusAI.NET</h4>
+          <p>Full .NET Standard 2.0 compatible library with async/await, dependency injection support, and IHttpClientFactory integration. Available on NuGet with comprehensive XML documentation.</p>
+        </div>
+      </div>
+      <div class="feature-list__item">
+        <div class="feature-list__bullet"></div>
+        <div class="feature-list__text">
+          <h4>PHP — virtus-php</h4>
+          <p>PSR-18 compatible PHP client with Laravel service provider, Guzzle HTTP backend, and PHP 8.1+ enum support for API parameters. Available on Packagist via Composer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section reveal-up" style="text-align:center;">
+    <h2 class="heading-lg">Pick your language and start building</h2>
+    <div class="gold-divider"></div>
+    <p>All SDKs are open source and available on GitHub.</p>
+    <a href="contact.html" class="btn btn--primary">Get Started</a>
+  </section>
+
+</div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+        <p>Building the future of enterprise AI — private, secure, and customizable.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="command-r-plus.html">Command R+</a></li>
+          <li><a href="command-r.html">Command R</a></li>
+          <li><a href="embed-v4.html">Embed v4</a></li>
+          <li><a href="rerank.html">Rerank</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Solutions</h5>
+        <ul>
+          <li><a href="financial-services.html">Financial Services</a></li>
+          <li><a href="healthcare.html">Healthcare</a></li>
+          <li><a href="public-sector.html">Public Sector</a></li>
+          <li><a href="enterprise.html">Enterprise</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Developers</h5>
+        <ul>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="api-reference.html">API Reference</a></li>
+          <li><a href="sdks.html">SDKs</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 VirtusAI. All rights reserved.</span>
+      <div class="footer-bottom__links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="security.html">Security</a>
+      </div>
+    </div>
+  </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="scripts/pages.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rerank — VirtusAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@200,300,400,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav nav--scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+    <div class="nav__links">
+      <a href="products.html">Products</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="developers.html">Developers</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="nav__cta">Get Started</a>
+    </div>
+    <div class="nav__hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="nav__mobile-menu" id="mobileMenu">
+    <a href="products.html">Products</a>
+    <a href="solutions.html">Solutions</a>
+    <a href="developers.html">Developers</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Get Started</a>
+  </div>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <p class="overline">Relevance Model</p>
+    <h1>Rerank</h1>
+    <p>Dramatically improve search relevance by reordering results with deep semantic understanding of queries and documents.</p>
+  </section>
+
+  <!-- Overview -->
+  <section class="section">
+    <div class="page-content">
+      <div class="content-section">
+        <div class="content-grid reveal-up">
+          <div>
+            <h2>Overview</h2>
+            <p>Rerank is a purpose-built relevance model that takes a query and a set of candidate documents, then reorders them by true semantic relevance — not just keyword overlap. By adding Rerank as a second stage after your initial retrieval, you can dramatically improve the quality of search results, RAG pipelines, and recommendation systems with minimal engineering effort.</p>
+            <p>Traditional search systems rely on sparse retrieval methods like BM25 or simple vector similarity, which often surface documents that are topically related but not truly relevant to the user's intent. Rerank applies cross-attention between the query and each candidate document, producing a fine-grained relevance score that captures nuanced semantic relationships that first-stage retrievers miss.</p>
+          </div>
+          <div class="info-card">
+            <h3>Model Specifications</h3>
+            <p><strong>MRR Improvement:</strong> +40% Mean Reciprocal Rank improvement over first-stage retrieval, measured across enterprise search benchmarks spanning legal, financial, technical, and general knowledge domains.</p>
+            <p><strong>Latency:</strong> &lt;50ms to rerank a batch of results, keeping total search latency well within acceptable thresholds for real-time applications.</p>
+            <p><strong>Throughput:</strong> Process up to 1,000 documents per request, enabling deep reranking across large candidate sets without pagination or batching.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Capabilities -->
+  <section class="section">
+    <div class="page-content">
+      <div class="content-section">
+        <div class="content-grid reveal-up">
+          <div>
+            <h2>Key Capabilities</h2>
+            <p>Rerank plugs into any existing search or retrieval system, delivering immediate relevance improvements without requiring changes to your indexing infrastructure.</p>
+            <div class="feature-list">
+              <div class="feature-list__item">
+                <div class="feature-list__bullet"></div>
+                <div class="feature-list__text">
+                  <h4>Semantic reranking</h4>
+                  <p>Uses cross-encoder architecture to jointly attend to query and document tokens, capturing fine-grained semantic relationships that bi-encoder approaches miss. Understands negation, qualifier phrases, and complex multi-part queries with high precision.</p>
+                </div>
+              </div>
+              <div class="feature-list__item">
+                <div class="feature-list__bullet"></div>
+                <div class="feature-list__text">
+                  <h4>High throughput</h4>
+                  <p>Rerank up to 1,000 documents in a single API call with sub-50ms latency. Optimized inference ensures consistent performance even at peak traffic, with automatic batching and parallelization handled server-side.</p>
+                </div>
+              </div>
+              <div class="feature-list__item">
+                <div class="feature-list__bullet"></div>
+                <div class="feature-list__text">
+                  <h4>Easy integration</h4>
+                  <p>Drop Rerank into your existing search pipeline with a single API call. Works with any first-stage retriever — BM25, vector search, hybrid search, or third-party search engines. No reindexing, no schema changes, no infrastructure migration.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="info-card">
+            <h3>Why Two-Stage Retrieval</h3>
+            <p>First-stage retrievers are fast but imprecise — they cast a wide net. Rerank acts as a precision layer, applying deeper semantic analysis to the top candidates. This two-stage approach combines the speed of vector search with the accuracy of cross-encoder models, giving you the best of both worlds without the latency penalty of running cross-encoders on your entire corpus.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Use Cases -->
+  <section class="section">
+    <div class="page-content">
+      <div class="content-section reveal-up" style="text-align:center;">
+        <h2>Use Cases</h2>
+        <p>Rerank improves relevance in any system where the quality of retrieved information directly impacts outcomes.</p>
+      </div>
+
+      <div class="card-grid reveal-up">
+        <div class="info-card">
+          <h3>Enterprise Search</h3>
+          <p>Transform internal search from a frustration into a competitive advantage. Rerank ensures employees find the right document, policy, or knowledge article on the first try — across wikis, SharePoint, Confluence, Google Drive, and custom knowledge bases. Organizations using Rerank report 60% fewer repeated searches and measurable productivity gains across engineering, legal, and support teams.</p>
+        </div>
+        <div class="info-card">
+          <h3>RAG Pipeline</h3>
+          <p>The quality of a RAG system is only as good as the documents it retrieves. By inserting Rerank between retrieval and generation, you ensure that only the most relevant context is passed to the language model. This reduces hallucination, improves answer accuracy, and lowers token costs by filtering out irrelevant documents before they consume context window space.</p>
+        </div>
+        <div class="info-card">
+          <h3>E-commerce</h3>
+          <p>Boost conversion rates by surfacing the products customers actually want. Rerank understands the semantic intent behind product queries — distinguishing between "lightweight running shoes for trail" and "trail running shoes lightweight" and their subtle differences. Retailers using Rerank report 25% higher add-to-cart rates and significant improvements in search-driven revenue.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Code Example -->
+  <section class="section">
+    <div class="page-content">
+      <div class="content-section">
+        <div class="content-grid reveal-up">
+          <div>
+            <h2>Get Started in Minutes</h2>
+            <p>Adding Rerank to your search pipeline requires just one API call. Pass your query and candidate documents, and receive them back sorted by relevance with confidence scores.</p>
+            <p>The relevance_score field on each result lets you set dynamic thresholds — filter out low-confidence results before they reach the user or the language model in your RAG pipeline.</p>
+          </div>
+          <div class="code-block">
+            <pre><span class="cm"># Rerank search results</span>
+
+<span class="kw">from</span> virtus <span class="kw">import</span> Client
+
+co = Client(<span class="str">"YOUR_API_KEY"</span>)
+
+<span class="cm"># Rerank documents by relevance</span>
+results = co.<span class="fn">rerank</span>(
+    query=<span class="str">"What is the cancellation policy?"</span>,
+    documents=search_results,
+    model=<span class="str">"rerank-v3"</span>,
+    top_n=<span class="str">5</span>
+)
+
+<span class="kw">for</span> result <span class="kw">in</span> results.results:
+    <span class="kw">print</span>(<span class="str">f"Score: {result.relevance_score:.3f}"</span>)
+    <span class="kw">print</span>(<span class="str">f"Document: {result.document}"</span>)
+
+<span class="cm"># Pass top results to Command R+ for RAG</span>
+top_docs = [r.document <span class="kw">for</span> r <span class="kw">in</span> results.results]</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="text-align:center;">
+    <div class="page-content reveal-up">
+      <h2 class="heading-lg">Ready to improve your search?</h2>
+      <div class="gold-divider" style="margin:1rem auto 2rem;"></div>
+      <p>Start using Rerank today or talk to our team about integrating it into your enterprise search infrastructure.</p>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:2rem;">
+        <a href="contact.html" class="btn btn--primary">Contact Sales</a>
+        <a href="developers.html" class="btn btn--outline">View Documentation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+        <p>Building the future of enterprise AI — private, secure, and customizable.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="command-r-plus.html">Command R+</a></li>
+          <li><a href="command-r.html">Command R</a></li>
+          <li><a href="embed-v4.html">Embed v4</a></li>
+          <li><a href="rerank.html">Rerank</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Solutions</h5>
+        <ul>
+          <li><a href="financial-services.html">Financial Services</a></li>
+          <li><a href="healthcare.html">Healthcare</a></li>
+          <li><a href="public-sector.html">Public Sector</a></li>
+          <li><a href="enterprise.html">Enterprise</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Developers</h5>
+        <ul>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="api-reference.html">API Reference</a></li>
+          <li><a href="sdks.html">SDKs</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 VirtusAI. All rights reserved.</span>
+      <div class="footer-bottom__links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="security.html">Security</a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="scripts/pages.js"></script>
+</body>
+</html>

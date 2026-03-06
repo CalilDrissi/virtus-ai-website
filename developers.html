@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developers — VirtusAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@200,300,400,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+<nav class="nav nav--scrolled" id="nav">
+  <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+  <div class="nav__links">
+    <a href="products.html">Products</a>
+    <a href="solutions.html">Solutions</a>
+    <a href="developers.html">Developers</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="nav__cta">Get Started</a>
+  </div>
+  <div class="nav__hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="nav__mobile-menu" id="mobileMenu">
+  <a href="products.html">Products</a>
+  <a href="solutions.html">Solutions</a>
+  <a href="developers.html">Developers</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Get Started</a>
+</div>
+
+<section class="page-header">
+  <p class="overline">Developers</p>
+  <h1>Build with VirtusAI</h1>
+  <p>Powerful APIs, comprehensive SDKs, and world-class documentation — everything you need to ship AI-powered applications.</p>
+  <div class="page-header__actions">
+    <a href="#quickstart" class="btn btn--primary">Get your API key</a>
+    <a href="#quickstart" class="btn btn--outline">Read the docs</a>
+  </div>
+</section>
+
+<div class="page-content">
+
+  <!-- Quickstart -->
+  <section class="section reveal-up" id="quickstart">
+    <h2 class="heading-lg">Get started in minutes</h2>
+    <div class="gold-divider"></div>
+    <div class="content-grid">
+      <div class="content-section">
+        <div class="feature-list">
+          <div class="feature-list__item">
+            <div class="feature-list__bullet">1</div>
+            <div class="feature-list__text">
+              <h4>Install SDK</h4>
+              <p>Install the VirtusAI SDK for your language of choice using your preferred package manager.</p>
+            </div>
+          </div>
+          <div class="feature-list__item">
+            <div class="feature-list__bullet">2</div>
+            <div class="feature-list__text">
+              <h4>Authenticate</h4>
+              <p>Import the client and initialize it with your API key from the VirtusAI dashboard.</p>
+            </div>
+          </div>
+          <div class="feature-list__item">
+            <div class="feature-list__bullet">3</div>
+            <div class="feature-list__text">
+              <h4>Make first call</h4>
+              <p>Send your first request to the API and start generating responses, embeddings, or reranked results.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="code-block">
+<pre><span class="cm"># Install</span>
+pip install virtus-ai
+
+<span class="cm"># Authenticate</span>
+<span class="kw">from</span> virtus <span class="kw">import</span> Client
+co = Client(<span class="str">"YOUR_API_KEY"</span>)
+
+<span class="cm"># Generate</span>
+response = co.<span class="fn">chat</span>(
+    model=<span class="str">"command-r-plus"</span>,
+    message=<span class="str">"Summarize the key risks"</span>,
+    documents=risk_reports
+)</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SDKs & Libraries -->
+  <section class="section reveal-up">
+    <h2 class="heading-lg">SDKs &amp; Libraries</h2>
+    <div class="gold-divider"></div>
+    <div class="card-grid">
+      <div class="info-card">
+        <h3>Python</h3>
+        <p>Our most popular SDK. Full async support, type hints, and seamless integration with pandas and NumPy.</p>
+      </div>
+      <div class="info-card">
+        <h3>Node.js</h3>
+        <p>First-class TypeScript support with streaming, automatic retries, and built-in request validation.</p>
+      </div>
+      <div class="info-card">
+        <h3>Go</h3>
+        <p>Lightweight, idiomatic Go client with context support, connection pooling, and zero external dependencies.</p>
+      </div>
+      <div class="info-card">
+        <h3>Java</h3>
+        <p>Enterprise-grade Java SDK with builder patterns, comprehensive logging, and Spring Boot integration.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- API Capabilities -->
+  <section class="section reveal-up">
+    <h2 class="heading-lg">API Capabilities</h2>
+    <div class="gold-divider"></div>
+    <div class="card-grid">
+      <div class="info-card">
+        <h3>Chat &amp; Generation</h3>
+        <p>Generate human-quality text with grounded responses, citations, and multi-turn conversation support.</p>
+      </div>
+      <div class="info-card">
+        <h3>Embeddings</h3>
+        <p>Convert text into high-dimensional vectors for semantic search, clustering, and classification tasks.</p>
+      </div>
+      <div class="info-card">
+        <h3>Reranking</h3>
+        <p>Improve search relevance by reordering results based on semantic similarity to the original query.</p>
+      </div>
+      <div class="info-card">
+        <h3>Fine-tuning</h3>
+        <p>Customize models on your proprietary data to boost accuracy for domain-specific workflows and terminology.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section reveal-up" style="text-align:center;">
+    <h2 class="heading-lg">Ready to start building?</h2>
+    <div class="gold-divider"></div>
+    <a href="contact.html" class="btn btn--primary">Get Started</a>
+  </section>
+
+</div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+        <p>Building the future of enterprise AI — private, secure, and customizable.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="command-r-plus.html">Command R+</a></li>
+          <li><a href="command-r.html">Command R</a></li>
+          <li><a href="embed-v4.html">Embed v4</a></li>
+          <li><a href="rerank.html">Rerank</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Solutions</h5>
+        <ul>
+          <li><a href="financial-services.html">Financial Services</a></li>
+          <li><a href="healthcare.html">Healthcare</a></li>
+          <li><a href="public-sector.html">Public Sector</a></li>
+          <li><a href="enterprise.html">Enterprise</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Developers</h5>
+        <ul>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="api-reference.html">API Reference</a></li>
+          <li><a href="sdks.html">SDKs</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 VirtusAI. All rights reserved.</span>
+      <div class="footer-bottom__links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="security.html">Security</a>
+      </div>
+    </div>
+  </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="scripts/pages.js"></script>
+
+</body>
+</html>

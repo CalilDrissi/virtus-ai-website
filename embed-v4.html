@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embed v4 — VirtusAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@200,300,400,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav nav--scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+    <div class="nav__links">
+      <a href="products.html">Products</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="developers.html">Developers</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="nav__cta">Get Started</a>
+    </div>
+    <div class="nav__hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="nav__mobile-menu" id="mobileMenu">
+    <a href="products.html">Products</a>
+    <a href="solutions.html">Solutions</a>
+    <a href="developers.html">Developers</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Get Started</a>
+  </div>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <p class="overline">Embeddings Model</p>
+    <h1>Embed v4</h1>
+    <p>State-of-the-art embeddings for semantic search, classification, and clustering. Supports text and image inputs.</p>
+  </section>
+
+  <!-- Overview -->
+  <section class="section">
+    <div class="page-content">
+      <div class="content-section">
+        <div class="content-grid reveal-up">
+          <div>
+            <h2>Overview</h2>
+            <p>Embed v4 is our most advanced embeddings model, delivering dense vector representations that capture deep semantic meaning across text and images. With 1024-dimensional output, native support for over 100 languages, and the top ranking on the MTEB benchmark, Embed v4 is the foundation for world-class search, classification, and clustering systems.</p>
+            <p>Unlike generic embedding models, Embed v4 is trained on enterprise-grade data distributions and optimized for the kinds of queries and documents that real businesses work with — technical documentation, legal contracts, financial reports, medical literature, and multilingual customer communications. The result is dramatically better relevance for production use cases.</p>
+          </div>
+          <div class="info-card">
+            <h3>Model Specifications</h3>
+            <p><strong>Dimensions:</strong> 1024 — high-fidelity vector representations that preserve nuanced semantic relationships. Compressed variants available at 256 and 512 dimensions for latency-sensitive deployments.</p>
+            <p><strong>Languages:</strong> 100+ languages supported, with strong cross-lingual alignment that enables multilingual search without separate indices per language.</p>
+            <p><strong>MTEB Ranking:</strong> #1 overall on the Massive Text Embedding Benchmark, leading across retrieval, classification, clustering, and semantic textual similarity tasks.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Capabilities -->
+  <section class="section">
+    <div class="page-content">
+      <div class="content-section">
+        <div class="content-grid reveal-up">
+          <div>
+            <h2>Key Capabilities</h2>
+            <p>Embed v4 goes beyond simple text-to-vector conversion, offering a flexible and powerful embedding system that adapts to your specific use case.</p>
+            <div class="feature-list">
+              <div class="feature-list__item">
+                <div class="feature-list__bullet"></div>
+                <div class="feature-list__text">
+                  <h4>Multimodal</h4>
+                  <p>Embed both text and images into the same vector space. Search across document pages, diagrams, product photos, and text content using a single unified index — no separate pipelines required.</p>
+                </div>
+              </div>
+              <div class="feature-list__item">
+                <div class="feature-list__bullet"></div>
+                <div class="feature-list__text">
+                  <h4>Multilingual</h4>
+                  <p>Vectors are aligned across 100+ languages, enabling a user querying in Japanese to find relevant documents written in English, German, or Arabic. One index serves your entire global user base.</p>
+                </div>
+              </div>
+              <div class="feature-list__item">
+                <div class="feature-list__bullet"></div>
+                <div class="feature-list__text">
+                  <h4>Compressed embeddings</h4>
+                  <p>Choose from 1024, 512, or 256 dimensions depending on your latency and storage requirements. Compressed variants retain over 95% of full-dimension quality while reducing memory footprint and search latency by up to 4x.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="info-card">
+            <h3>Technical Advantages</h3>
+            <p>Embed v4 uses a novel training approach that combines contrastive learning with task-specific fine-tuning heads. Input type parameters (search_document, search_query, classification, clustering) optimize the embedding for your specific downstream task, boosting precision by 8-15% compared to generic embeddings.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Use Cases -->
+  <section class="section">
+    <div class="page-content">
+      <div class="content-section reveal-up" style="text-align:center;">
+        <h2>Use Cases</h2>
+        <p>Embed v4 powers the information retrieval and understanding layer of enterprise AI systems worldwide.</p>
+      </div>
+
+      <div class="card-grid reveal-up">
+        <div class="info-card">
+          <h3>Semantic Search</h3>
+          <p>Build search experiences that understand intent, not just keywords. Embed v4 powers search systems that return relevant results even when users phrase queries differently from the source documents. Enterprise customers report 35% higher click-through rates and 50% fewer zero-result queries after switching from keyword-based to Embed v4-powered semantic search.</p>
+        </div>
+        <div class="info-card">
+          <h3>Classification</h3>
+          <p>Classify documents, support tickets, emails, and user feedback into custom categories with minimal training data. Embed v4's task-optimized classification mode produces embeddings that cluster naturally by category, enabling few-shot and zero-shot classification pipelines that outperform traditional ML approaches with a fraction of the labeled data.</p>
+        </div>
+        <div class="info-card">
+          <h3>Clustering</h3>
+          <p>Discover hidden structure in large document collections by grouping semantically similar content together. Use Embed v4 to organize knowledge bases, deduplicate content repositories, identify trending topics in customer feedback, and segment audiences based on behavioral patterns — all without predefined categories or manual labeling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Code Example -->
+  <section class="section">
+    <div class="page-content">
+      <div class="content-section">
+        <div class="content-grid reveal-up">
+          <div>
+            <h2>Get Started in Minutes</h2>
+            <p>Generating embeddings with Embed v4 is straightforward. Pass your texts or images, specify the input type for your use case, and receive dense vectors ready to index in any vector database.</p>
+            <p>The input_type parameter is critical for optimal performance — it tells the model whether you are embedding documents for indexing or queries for retrieval, and it adjusts the embedding space accordingly.</p>
+          </div>
+          <div class="code-block">
+            <pre><span class="cm"># Embed with Embed v4</span>
+
+<span class="kw">from</span> virtus <span class="kw">import</span> Client
+
+co = Client(<span class="str">"YOUR_API_KEY"</span>)
+
+<span class="cm"># Embed documents for indexing</span>
+doc_embeddings = co.<span class="fn">embed</span>(
+    texts=documents,
+    model=<span class="str">"embed-v4"</span>,
+    input_type=<span class="str">"search_document"</span>,
+    dimensions=<span class="str">1024</span>
+)
+
+<span class="cm"># Embed a query for retrieval</span>
+query_embedding = co.<span class="fn">embed</span>(
+    texts=[<span class="str">"What is the refund policy?"</span>],
+    model=<span class="str">"embed-v4"</span>,
+    input_type=<span class="str">"search_query"</span>
+)
+
+<span class="cm"># Use with any vector database</span>
+results = vector_db.<span class="fn">search</span>(query_embedding)</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="text-align:center;">
+    <div class="page-content reveal-up">
+      <h2 class="heading-lg">Ready to power your search?</h2>
+      <div class="gold-divider" style="margin:1rem auto 2rem;"></div>
+      <p>Start embedding for free or contact our team to discuss enterprise search architecture and deployment.</p>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:2rem;">
+        <a href="contact.html" class="btn btn--primary">Contact Sales</a>
+        <a href="developers.html" class="btn btn--outline">View Documentation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+        <p>Building the future of enterprise AI — private, secure, and customizable.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="command-r-plus.html">Command R+</a></li>
+          <li><a href="command-r.html">Command R</a></li>
+          <li><a href="embed-v4.html">Embed v4</a></li>
+          <li><a href="rerank.html">Rerank</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Solutions</h5>
+        <ul>
+          <li><a href="financial-services.html">Financial Services</a></li>
+          <li><a href="healthcare.html">Healthcare</a></li>
+          <li><a href="public-sector.html">Public Sector</a></li>
+          <li><a href="enterprise.html">Enterprise</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Developers</h5>
+        <ul>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="api-reference.html">API Reference</a></li>
+          <li><a href="sdks.html">SDKs</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 VirtusAI. All rights reserved.</span>
+      <div class="footer-bottom__links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="security.html">Security</a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="scripts/pages.js"></script>
+</body>
+</html>

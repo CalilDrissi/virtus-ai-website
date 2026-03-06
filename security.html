@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security — VirtusAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@200,300,400,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+<nav class="nav nav--scrolled" id="nav">
+  <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+  <div class="nav__links">
+    <a href="products.html">Products</a>
+    <a href="solutions.html">Solutions</a>
+    <a href="developers.html">Developers</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="nav__cta">Get Started</a>
+  </div>
+  <div class="nav__hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="nav__mobile-menu" id="mobileMenu">
+  <a href="products.html">Products</a>
+  <a href="solutions.html">Solutions</a>
+  <a href="developers.html">Developers</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Get Started</a>
+</div>
+
+<section class="page-header">
+  <p class="overline">Trust & Safety</p>
+  <h1>Security</h1>
+  <p>Enterprise-grade security at every layer.</p>
+</section>
+
+<div class="page-content">
+
+  <!-- Overview -->
+  <section class="content-section reveal-up">
+    <h2 class="heading-lg">Overview</h2>
+    <div class="gold-divider"></div>
+    <p>Security is foundational to everything we build at VirtusAI. Our platform is designed from the ground up to meet the stringent requirements of regulated industries — from financial services and healthcare to government and defense. We apply defense-in-depth principles across every layer of our stack, from physical infrastructure and network architecture to application logic and data handling.</p>
+    <p>Our dedicated security team includes former practitioners from leading cloud providers, financial institutions, and government agencies. They work continuously to identify, assess, and mitigate risks, ensuring that our security posture evolves in step with the threat landscape. We maintain a comprehensive information security management system and conduct regular internal and external audits to validate our controls.</p>
+    <p>We believe that trust is earned through transparency. This page provides an overview of our security practices, certifications, and commitments. Enterprise customers can request our full security documentation, including SOC 2 reports, penetration test summaries, and data processing agreements, through their account manager.</p>
+  </section>
+
+  <!-- Certifications -->
+  <section class="content-section reveal-up">
+    <h2 class="heading-lg">Certifications & compliance</h2>
+    <div class="gold-divider"></div>
+    <div class="card-grid">
+      <div class="info-card">
+        <h3>SOC 2 Type II</h3>
+        <p>VirtusAI has completed a SOC 2 Type II audit conducted by an independent third-party auditor, covering the Security, Availability, and Confidentiality trust service criteria. Our report demonstrates that our controls have been operating effectively over a sustained observation period. Copies are available to customers and prospects under NDA.</p>
+      </div>
+      <div class="info-card">
+        <h3>GDPR</h3>
+        <p>We are fully compliant with the General Data Protection Regulation. Our data processing agreements, privacy impact assessments, and cross-border transfer mechanisms — including Standard Contractual Clauses — ensure that European customer data is handled with the highest level of care and legal compliance.</p>
+      </div>
+      <div class="info-card">
+        <h3>HIPAA</h3>
+        <p>VirtusAI supports HIPAA-compliant deployments for healthcare and life sciences customers. We execute Business Associate Agreements, implement required administrative, physical, and technical safeguards, and maintain audit trails for all access to protected health information processed through our platform.</p>
+      </div>
+      <div class="info-card">
+        <h3>FedRAMP</h3>
+        <p>We are actively pursuing FedRAMP authorization to serve U.S. federal agencies and contractors. Our government cloud environment is built on FedRAMP-authorized infrastructure with additional controls for data residency, personnel screening, and continuous monitoring aligned to NIST 800-53 requirements.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infrastructure Security -->
+  <section class="content-section reveal-up">
+    <h2 class="heading-lg">Infrastructure security</h2>
+    <div class="gold-divider"></div>
+    <div class="feature-list">
+      <div class="feature-list__item">
+        <h3>Encryption</h3>
+        <p>All data in transit is encrypted using TLS 1.3 with strong cipher suites. Data at rest is encrypted using AES-256 with keys managed through a dedicated hardware security module (HSM) infrastructure. Encryption keys are rotated automatically on a regular schedule, and customers on enterprise plans can bring their own encryption keys (BYOK) for additional control over their data.</p>
+      </div>
+      <div class="feature-list__item">
+        <h3>Access Control</h3>
+        <p>We enforce the principle of least privilege across our entire organization. All access to production systems requires multi-factor authentication, is logged immutably, and is reviewed quarterly. Role-based access controls ensure that engineers, support staff, and administrators can only access the resources necessary for their responsibilities. Customer data access requires explicit authorization through a documented break-glass procedure.</p>
+      </div>
+      <div class="feature-list__item">
+        <h3>Monitoring</h3>
+        <p>Our security operations center provides 24/7 monitoring of all infrastructure and application components. We aggregate logs from across the platform into a centralized SIEM, correlate events in real time, and use automated anomaly detection to identify potential threats. Critical alerts are escalated to on-call security engineers within minutes, and all incidents are tracked through a formal incident management workflow.</p>
+      </div>
+      <div class="feature-list__item">
+        <h3>Incident Response</h3>
+        <p>VirtusAI maintains a comprehensive incident response plan that is tested through regular tabletop exercises and simulated breach scenarios. In the event of a security incident, our response team follows a structured process for containment, eradication, recovery, and post-incident review. Affected customers are notified within 72 hours as required by GDPR, and within 24 hours for incidents involving PHI under HIPAA. We publish post-mortems for significant incidents to drive continuous improvement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Privacy -->
+  <section class="content-section reveal-up">
+    <h2 class="heading-lg">Data privacy</h2>
+    <div class="gold-divider"></div>
+    <p>Customer data submitted through our API is processed solely to deliver the requested service and is never used to train, fine-tune, or improve VirtusAI's foundation models. We maintain strict tenant isolation at the infrastructure level — your data is logically separated from all other customers and cannot be accessed across account boundaries.</p>
+    <p>For customers with data residency requirements, we offer deployment options in multiple geographic regions, including the United States, European Union, United Kingdom, and Canada. Data does not leave your selected region unless you explicitly configure cross-region workflows. We also support virtual private cloud (VPC) deployments and private link connectivity for customers who require network-level isolation.</p>
+    <p>All customer data is subject to our data retention policy. API request content is not retained after processing unless you opt in to logging. When you delete data or close your account, we ensure that all associated data is permanently removed from our systems, including backups, within 90 days. For more details, please review our <a href="privacy.html">Privacy Policy</a>.</p>
+  </section>
+
+  <!-- Responsible Disclosure -->
+  <section class="content-section reveal-up">
+    <h2 class="heading-lg">Responsible disclosure</h2>
+    <div class="gold-divider"></div>
+    <p>We value the work of independent security researchers and welcome reports of potential vulnerabilities in our platform. If you believe you have discovered a security issue, please report it to security@virtusai.com. Include a detailed description of the vulnerability, steps to reproduce, and any supporting evidence.</p>
+    <p>We commit to acknowledging receipt of your report within one business day and providing an initial assessment within five business days. We will work with you to understand and resolve the issue promptly and will keep you informed of our progress. We will not take legal action against researchers who report vulnerabilities in good faith and in accordance with this policy.</p>
+    <p>We ask that you do not publicly disclose the vulnerability until we have had a reasonable opportunity to address it, do not access or modify data belonging to other users, and do not perform actions that could degrade the availability of our Services. Researchers who submit valid reports are eligible for recognition in our security hall of fame.</p>
+  </section>
+
+  <!-- CTA -->
+  <section class="content-section reveal-up" style="text-align:center;">
+    <h2 class="heading-lg">Need more details?</h2>
+    <div class="gold-divider"></div>
+    <p>Our security team is available to answer questions, provide documentation, and support your vendor assessment process.</p>
+    <a href="contact.html" class="btn btn--primary">Contact Security Team</a>
+  </section>
+
+</div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+        <p>Building the future of enterprise AI — private, secure, and customizable.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="command-r-plus.html">Command R+</a></li>
+          <li><a href="command-r.html">Command R</a></li>
+          <li><a href="embed-v4.html">Embed v4</a></li>
+          <li><a href="rerank.html">Rerank</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Solutions</h5>
+        <ul>
+          <li><a href="financial-services.html">Financial Services</a></li>
+          <li><a href="healthcare.html">Healthcare</a></li>
+          <li><a href="public-sector.html">Public Sector</a></li>
+          <li><a href="enterprise.html">Enterprise</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Developers</h5>
+        <ul>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="api-reference.html">API Reference</a></li>
+          <li><a href="sdks.html">SDKs</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 VirtusAI. All rights reserved.</span>
+      <div class="footer-bottom__links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="security.html">Security</a>
+      </div>
+    </div>
+  </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="scripts/pages.js"></script>
+
+</body>
+</html>
