@@ -961,6 +961,13 @@
       img: 'https://images.unsplash.com/photo-1523292562811-8fa7962a78c8?w=800&h=500&fit=crop',
       link: 'public-sector.html',
     },
+    {
+      title: 'Manufacturing',
+      desc: 'AI-powered Manufacturing Operations Management. Optimize production scheduling, predictive maintenance, and quality control across your entire shop floor — from MES integration to real-time OEE tracking.',
+      stats: [{ val: '35%', label: 'OEE improvement' }, { val: '60%', label: 'Less downtime' }, { val: '4.2x', label: 'Faster MOM cycles' }],
+      img: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?w=800&h=500&fit=crop',
+      link: 'manufacturing.html',
+    },
   ];
 
   const industryBtns = document.querySelectorAll('.industries-selector__btn');
