@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>API Reference — VirtusAI</title>
+  <title>API Reference — VirtusOperandi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@200,300,400,500&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <body>
 
 <nav class="nav nav--scrolled" id="nav">
-  <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+  <a href="index.html" class="nav__logo">Virtus<span>Operandi</span></a>
   <div class="nav__links">
     <a href="products.html">Products</a>
     <a href="solutions.html">Solutions</a>
@@ -34,7 +34,7 @@
 <section class="page-header">
   <p class="overline">Developers</p>
   <h1>API Reference</h1>
-  <p>Complete reference for all VirtusAI API endpoints.</p>
+  <p>Complete reference for all VirtusOperandi manufacturing AI endpoints.</p>
 </section>
 
 <div class="page-content">
@@ -44,22 +44,25 @@
     <h2 class="heading-lg">Base URL &amp; Authentication</h2>
     <div class="gold-divider"></div>
     <div class="content-section">
-      <p>All API requests are made to the base URL below. Authentication is handled via Bearer tokens passed in the <code>Authorization</code> header. Every request must include a valid API key.</p>
+      <p>All API requests are made to the base URL below. For on-premise deployments, replace with your local gateway address. Authentication is handled via Bearer tokens passed in the <code>Authorization</code> header. Every request must include a valid API key.</p>
     </div>
     <div class="code-block">
-<pre><span class="cm"># Base URL</span>
-https://api.virtusai.com/v1
+<pre><span class="cm"># Base URL (cloud)</span>
+https://api.virtusoperandi.com/v1
+
+<span class="cm"># Base URL (on-premise gateway)</span>
+https://your-gateway.local/api/v1
 
 <span class="cm"># Authentication header</span>
 Authorization: Bearer <span class="str">YOUR_API_KEY</span>
 
 <span class="cm"># Example cURL request</span>
-curl -X POST https://api.virtusai.com/v1/chat \
+curl -X POST https://api.virtusoperandi.com/v1/generate \
   -H <span class="str">"Authorization: Bearer YOUR_API_KEY"</span> \
   -H <span class="str">"Content-Type: application/json"</span> \
   -d <span class="str">'{
-    "model": "command-r-plus",
-    "message": "Hello, VirtusAI"
+    "target": "apriso",
+    "prompt": "Create an MboCommand for production logging"
   }'</span></pre>
     </div>
   </section>
@@ -69,35 +72,35 @@ curl -X POST https://api.virtusai.com/v1/chat \
     <h2 class="heading-lg">Endpoints</h2>
     <div class="gold-divider"></div>
     <div class="content-section">
-      <p>The VirtusAI API provides four core endpoints. Each endpoint accepts a JSON request body and returns a JSON response. All endpoints support both synchronous and, where applicable, streaming modes.</p>
+      <p>The VirtusOperandi API provides four core endpoints for manufacturing AI operations. Each endpoint accepts a JSON request body and returns a JSON response.</p>
     </div>
     <div class="feature-list">
       <div class="feature-list__item">
         <div class="feature-list__bullet"></div>
         <div class="feature-list__text">
-          <h4>POST /chat</h4>
-          <p>Generate conversational text with optional document grounding and multi-turn context. Accepts a <code>message</code> string, optional <code>chat_history</code> array, optional <code>documents</code> array, and model configuration parameters including <code>temperature</code>, <code>max_tokens</code>, and <code>stream</code>.</p>
+          <h4>POST /generate</h4>
+          <p>Generate production-ready code for DELMIA Apriso. Accepts a <code>prompt</code> string describing the desired functionality, a <code>target</code> enum (<code>apriso</code>, <code>flexnet</code>, <code>process-flow</code>), optional <code>context</code> object with module and version, and configuration parameters including <code>validate</code>, <code>format</code>, and <code>max_tokens</code>.</p>
         </div>
       </div>
       <div class="feature-list__item">
         <div class="feature-list__bullet"></div>
         <div class="feature-list__text">
-          <h4>POST /embed</h4>
-          <p>Generate dense vector embeddings for a list of text inputs. Accepts a <code>texts</code> array (up to 96 items per batch), an <code>input_type</code> enum (<code>search_document</code> or <code>search_query</code>), and a <code>model</code> parameter. Returns 1024-dimensional float arrays.</p>
+          <h4>POST /query</h4>
+          <p>Execute natural language queries against production data. Accepts a <code>question</code> string in plain English, an <code>environment</code> identifier for your Apriso instance, optional <code>filters</code> for date range, line, and shift, and a <code>format</code> parameter for response structure (<code>table</code>, <code>summary</code>, or <code>chart</code>).</p>
         </div>
       </div>
       <div class="feature-list__item">
         <div class="feature-list__bullet"></div>
         <div class="feature-list__text">
-          <h4>POST /rerank</h4>
-          <p>Reorder candidate documents by semantic relevance to a query. Accepts a <code>query</code> string, a <code>documents</code> array (up to 1000 items), and an optional <code>top_n</code> integer to limit results. Returns documents sorted by <code>relevance_score</code> between 0 and 1.</p>
+          <h4>POST /predict</h4>
+          <p>Run predictive maintenance and quality models. Accepts an <code>asset_id</code> or <code>line_id</code>, a <code>model</code> parameter (<code>maintenance-v2</code>, <code>quality-v1</code>, <code>yield-v1</code>), optional <code>sensor_data</code> array for real-time inputs, and a <code>horizon</code> parameter for prediction timeframe in hours.</p>
         </div>
       </div>
       <div class="feature-list__item">
         <div class="feature-list__bullet"></div>
         <div class="feature-list__text">
-          <h4>POST /classify</h4>
-          <p>Classify text inputs into predefined categories. Accepts an <code>inputs</code> array, an <code>examples</code> array of labeled training pairs, and an optional <code>preset</code> for pre-configured classifiers. Returns predicted labels with confidence scores for each input.</p>
+          <h4>POST /analyze</h4>
+          <p>Compute OEE and production analytics. Accepts a <code>metric</code> enum (<code>oee</code>, <code>availability</code>, <code>performance</code>, <code>quality</code>, <code>cycle-time</code>), a <code>scope</code> object specifying lines, shifts, and date range, and optional <code>drill_down</code> and <code>root_cause</code> boolean flags for detailed analysis.</p>
         </div>
       </div>
     </div>
@@ -108,99 +111,93 @@ curl -X POST https://api.virtusai.com/v1/chat \
     <h2 class="heading-lg">Request &amp; Response Examples</h2>
     <div class="gold-divider"></div>
     <div class="content-section">
-      <h3>Chat endpoint</h3>
-      <p>Send a grounded chat request with documents and receive a response with inline citations.</p>
+      <h3>Generate endpoint</h3>
+      <p>Generate an Apriso MboCommand for production output logging with lot tracking.</p>
     </div>
     <div class="content-grid">
       <div class="code-block">
-<pre><span class="cm"># Request — POST /v1/chat</span>
+<pre><span class="cm"># Request — POST /v1/generate</span>
 {
-  <span class="str">"model"</span>: <span class="str">"command-r-plus"</span>,
-  <span class="str">"message"</span>: <span class="str">"Summarize Q4 revenue."</span>,
-  <span class="str">"documents"</span>: [
-    {
-      <span class="str">"title"</span>: <span class="str">"Q4 Report"</span>,
-      <span class="str">"snippet"</span>: <span class="str">"Revenue reached $4.2B in Q4, a 12% increase year-over-year driven by cloud services growth."</span>
-    }
-  ],
-  <span class="str">"temperature"</span>: 0.3,
-  <span class="str">"max_tokens"</span>: 500
+  <span class="str">"target"</span>: <span class="str">"apriso"</span>,
+  <span class="str">"prompt"</span>: <span class="str">"Create an MboCommand to log production output with lot tracking and quality hold flag"</span>,
+  <span class="str">"context"</span>: {
+    <span class="str">"module"</span>: <span class="str">"Production"</span>,
+    <span class="str">"version"</span>: <span class="str">"2024.1"</span>,
+    <span class="str">"entity"</span>: <span class="str">"ProductionOrder"</span>
+  },
+  <span class="str">"validate"</span>: true,
+  <span class="str">"max_tokens"</span>: 2000
 }</pre>
       </div>
       <div class="code-block">
 <pre><span class="cm"># Response — 200 OK</span>
 {
-  <span class="str">"id"</span>: <span class="str">"chat-abc123"</span>,
-  <span class="str">"text"</span>: <span class="str">"Q4 revenue was $4.2 billion, representing a 12% year-over-year increase. Growth was primarily driven by the cloud services segment. [doc0]"</span>,
-  <span class="str">"citations"</span>: [
-    {
-      <span class="str">"start"</span>: 0,
-      <span class="str">"end"</span>: 95,
-      <span class="str">"document_ids"</span>: [<span class="str">"doc0"</span>]
-    }
-  ],
+  <span class="str">"id"</span>: <span class="str">"gen-mfg-abc123"</span>,
+  <span class="str">"code"</span>: <span class="str">"public class LogProductionOutput : MboCommand\n{\n    [Input] public string LotNumber { get; set; }\n    [Input] public int Quantity { get; set; }\n    [Input] public bool QualityHold { get; set; }\n    ..."</span>,
+  <span class="str">"language"</span>: <span class="str">"csharp"</span>,
+  <span class="str">"validation"</span>: {
+    <span class="str">"passed"</span>: true,
+    <span class="str">"checks"</span>: [<span class="str">"schema"</span>, <span class="str">"parameters"</span>, <span class="str">"naming"</span>]
+  },
   <span class="str">"meta"</span>: {
-    <span class="str">"tokens"</span>: { <span class="str">"input"</span>: 84, <span class="str">"output"</span>: 42 }
+    <span class="str">"tokens"</span>: { <span class="str">"input"</span>: 62, <span class="str">"output"</span>: 485 }
   }
 }</pre>
       </div>
     </div>
     <div class="content-section">
-      <h3>Embed endpoint</h3>
-      <p>Generate embeddings for a batch of documents to power semantic search.</p>
+      <h3>Query endpoint</h3>
+      <p>Ask natural language questions about your production data.</p>
     </div>
     <div class="content-grid">
       <div class="code-block">
-<pre><span class="cm"># Request — POST /v1/embed</span>
+<pre><span class="cm"># Request — POST /v1/query</span>
 {
-  <span class="str">"model"</span>: <span class="str">"embed-v4"</span>,
-  <span class="str">"texts"</span>: [
-    <span class="str">"Machine learning fundamentals"</span>,
-    <span class="str">"Neural network architectures"</span>,
-    <span class="str">"Transformer attention mechanisms"</span>
-  ],
-  <span class="str">"input_type"</span>: <span class="str">"search_document"</span>
+  <span class="str">"environment"</span>: <span class="str">"plant-chicago"</span>,
+  <span class="str">"question"</span>: <span class="str">"What was the OEE for Assembly Line 3 during the night shift yesterday?"</span>,
+  <span class="str">"format"</span>: <span class="str">"summary"</span>
 }</pre>
       </div>
       <div class="code-block">
 <pre><span class="cm"># Response — 200 OK</span>
 {
-  <span class="str">"id"</span>: <span class="str">"emb-def456"</span>,
-  <span class="str">"embeddings"</span>: [
-    [0.0234, -0.0891, 0.0412, <span class="cm">... 1024 dims</span>],
-    [0.0178, -0.0654, 0.0523, <span class="cm">... 1024 dims</span>],
-    [0.0312, -0.0743, 0.0287, <span class="cm">... 1024 dims</span>]
-  ],
-  <span class="str">"meta"</span>: {
-    <span class="str">"tokens"</span>: { <span class="str">"input"</span>: 18 }
-  }
+  <span class="str">"id"</span>: <span class="str">"qry-def456"</span>,
+  <span class="str">"answer"</span>: <span class="str">"Assembly Line 3 achieved 82.4% OEE during the night shift (22:00–06:00) on March 15. Availability was 91.2%, performance was 94.1%, and quality was 96.0%. The primary loss was a 28-minute unplanned stop at 02:15 due to a conveyor jam."</span>,
+  <span class="str">"data"</span>: {
+    <span class="str">"oee"</span>: 0.824,
+    <span class="str">"availability"</span>: 0.912,
+    <span class="str">"performance"</span>: 0.941,
+    <span class="str">"quality"</span>: 0.960
+  },
+  <span class="str">"sources"</span>: [<span class="str">"apriso.production_log"</span>, <span class="str">"apriso.downtime_events"</span>]
 }</pre>
       </div>
     </div>
     <div class="content-section">
-      <h3>Rerank endpoint</h3>
-      <p>Reorder search results by relevance to improve retrieval quality.</p>
+      <h3>Predict endpoint</h3>
+      <p>Get predictive maintenance recommendations for equipment.</p>
     </div>
     <div class="code-block">
-<pre><span class="cm"># Request — POST /v1/rerank</span>
+<pre><span class="cm"># Request — POST /v1/predict</span>
 {
-  <span class="str">"model"</span>: <span class="str">"rerank-v3"</span>,
-  <span class="str">"query"</span>: <span class="str">"How does attention work in transformers?"</span>,
-  <span class="str">"documents"</span>: [
-    <span class="str">"Attention mechanisms allow models to focus on relevant input tokens."</span>,
-    <span class="str">"Convolutional neural networks use filters for feature extraction."</span>,
-    <span class="str">"The transformer architecture relies on self-attention and cross-attention layers."</span>
-  ],
-  <span class="str">"top_n"</span>: 2
+  <span class="str">"asset_id"</span>: <span class="str">"CNC-4200"</span>,
+  <span class="str">"model"</span>: <span class="str">"maintenance-v2"</span>,
+  <span class="str">"horizon"</span>: 168,
+  <span class="str">"sensor_data"</span>: [
+    { <span class="str">"type"</span>: <span class="str">"vibration"</span>, <span class="str">"value"</span>: 4.2, <span class="str">"unit"</span>: <span class="str">"mm/s"</span> },
+    { <span class="str">"type"</span>: <span class="str">"temperature"</span>, <span class="str">"value"</span>: 72.1, <span class="str">"unit"</span>: <span class="str">"celsius"</span> }
+  ]
 }
 
 <span class="cm"># Response — 200 OK</span>
 {
-  <span class="str">"id"</span>: <span class="str">"rrk-ghi789"</span>,
-  <span class="str">"results"</span>: [
-    { <span class="str">"index"</span>: 2, <span class="str">"relevance_score"</span>: 0.97 },
-    { <span class="str">"index"</span>: 0, <span class="str">"relevance_score"</span>: 0.84 }
-  ]
+  <span class="str">"id"</span>: <span class="str">"prd-ghi789"</span>,
+  <span class="str">"asset_id"</span>: <span class="str">"CNC-4200"</span>,
+  <span class="str">"risk_level"</span>: <span class="str">"medium"</span>,
+  <span class="str">"failure_probability"</span>: 0.23,
+  <span class="str">"recommended_date"</span>: <span class="str">"2026-03-20"</span>,
+  <span class="str">"recommended_action"</span>: <span class="str">"Replace spindle bearing — elevated vibration trend detected over last 72 hours"</span>,
+  <span class="str">"confidence"</span>: 0.89
 }</pre>
     </div>
   </section>
@@ -210,20 +207,20 @@ curl -X POST https://api.virtusai.com/v1/chat \
     <h2 class="heading-lg">Rate Limits</h2>
     <div class="gold-divider"></div>
     <div class="content-section">
-      <p>Rate limits protect the API from abuse and ensure consistent performance for all users. Limits are applied per API key and measured in requests per minute (RPM) and tokens per minute (TPM).</p>
+      <p>Rate limits protect the API and ensure consistent performance across all manufacturing environments. Limits are applied per API key and measured in requests per minute (RPM).</p>
     </div>
     <div class="card-grid">
       <div class="info-card">
-        <h3>Free Tier</h3>
-        <p>100 RPM across all endpoints. 100,000 TPM for chat and classify. 500,000 tokens per minute for embed. Ideal for prototyping and development. No credit card required.</p>
+        <h3>Starter</h3>
+        <p>100 RPM across all endpoints. Ideal for development, testing, and proof-of-concept deployments. Connects to a single Apriso environment. No credit card required for evaluation.</p>
       </div>
       <div class="info-card">
-        <h3>Production Tier</h3>
-        <p>10,000 RPM across all endpoints. 2,000,000 TPM for chat and classify. 10,000,000 tokens per minute for embed. Automatic scaling, priority support, and 99.9% uptime SLA.</p>
+        <h3>Production</h3>
+        <p>10,000 RPM across all endpoints. Connects to unlimited Apriso environments. Priority support, 99.9% uptime SLA, and dedicated inference capacity for low-latency operator assistant responses.</p>
       </div>
       <div class="info-card">
-        <h3>Enterprise Tier</h3>
-        <p>Custom RPM and TPM limits tailored to your workload. Dedicated infrastructure, private endpoints, and guaranteed capacity reservations. Contact sales for configuration.</p>
+        <h3>Enterprise</h3>
+        <p>Custom RPM limits tailored to your plant network. On-premise and air-gapped deployment options. Dedicated infrastructure, private endpoints, and guaranteed capacity reservations. Contact sales for configuration.</p>
       </div>
       <div class="info-card">
         <h3>Handling 429 Errors</h3>
@@ -236,64 +233,64 @@ curl -X POST https://api.virtusai.com/v1/chat \
   <section class="section reveal-up" style="text-align:center;">
     <h2 class="heading-lg">Start building today</h2>
     <div class="gold-divider"></div>
-    <p>Get your API key and integrate VirtusAI into your application.</p>
+    <p>Get your API key and integrate VirtusOperandi into your manufacturing operations.</p>
     <a href="contact.html" class="btn btn--primary">Get Started</a>
   </section>
 
 </div>
 
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
-        <p>Building the future of enterprise AI — private, secure, and customizable.</p>
-      </div>
-      <div class="footer-col">
-        <h5>Products</h5>
-        <ul>
-          <li><a href="command-r-plus.html">Command R+</a></li>
-          <li><a href="command-r.html">Command R</a></li>
-          <li><a href="embed-v4.html">Embed v4</a></li>
-          <li><a href="rerank.html">Rerank</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Solutions</h5>
-        <ul>
-          <li><a href="financial-services.html">Financial Services</a></li>
-          <li><a href="healthcare.html">Healthcare</a></li>
-          <li><a href="public-sector.html">Public Sector</a></li>
-          <li><a href="enterprise.html">Enterprise</a></li>
-          <li><a href="manufacturing.html">Manufacturing</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Developers</h5>
-        <ul>
-          <li><a href="documentation.html">Documentation</a></li>
-          <li><a href="api-reference.html">API Reference</a></li>
-          <li><a href="sdks.html">SDKs</a></li>
-          <li><a href="community.html">Community</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Company</h5>
-        <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="careers.html">Careers</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav__logo">Virtus<span>Operandi</span></a>
+      <p>AI assistants for DELMIA Apriso and manufacturing operations — empowering developers and operators.</p>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 VirtusAI. All rights reserved.</span>
-      <div class="footer-bottom__links">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="security.html">Security</a>
-      </div>
+    <div class="footer-col">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="developer-assistant.html">Developer Assistant</a></li>
+        <li><a href="operator-assistant.html">Operator Assistant</a></li>
+        <li><a href="integrations.html">Integrations</a></li>
+        <li><a href="analytics.html">Analytics</a></li>
+      </ul>
     </div>
-  </footer>
+    <div class="footer-col">
+      <h5>Solutions</h5>
+      <ul>
+        <li><a href="predictive-maintenance.html">Predictive Maintenance</a></li>
+        <li><a href="quality-management.html">Quality Management</a></li>
+        <li><a href="production-optimization.html">Production Optimization</a></li>
+        <li><a href="supply-chain.html">Supply Chain</a></li>
+        <li><a href="compliance.html">Compliance</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Developers</h5>
+      <ul>
+        <li><a href="documentation.html">Documentation</a></li>
+        <li><a href="api-reference.html">API Reference</a></li>
+        <li><a href="sdks.html">SDKs</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 VirtusOperandi. All rights reserved.</span>
+    <div class="footer-bottom__links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="security.html">Security</a>
+    </div>
+  </div>
+</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>

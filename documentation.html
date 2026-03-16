@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Documentation — VirtusAI</title>
+  <title>Documentation — VirtusOperandi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@200,300,400,500&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <body>
 
 <nav class="nav nav--scrolled" id="nav">
-  <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+  <a href="index.html" class="nav__logo">Virtus<span>Operandi</span></a>
   <div class="nav__links">
     <a href="products.html">Products</a>
     <a href="solutions.html">Solutions</a>
@@ -34,7 +34,7 @@
 <section class="page-header">
   <p class="overline">Developers</p>
   <h1>Documentation</h1>
-  <p>Everything you need to integrate VirtusAI into your applications.</p>
+  <p>Everything you need to integrate VirtusOperandi into your manufacturing operations.</p>
 </section>
 
 <div class="page-content">
@@ -44,46 +44,47 @@
     <h2 class="heading-lg">Getting Started</h2>
     <div class="gold-divider"></div>
     <div class="content-section">
-      <p>The VirtusAI API gives you programmatic access to state-of-the-art language models for chat, embeddings, reranking, and classification. Follow the steps below to make your first API call in under five minutes.</p>
+      <p>The VirtusOperandi API gives you programmatic access to AI assistants purpose-built for DELMIA Apriso and manufacturing operations. Follow the steps below to connect your first Apriso environment in under five minutes.</p>
     </div>
     <div class="content-grid">
       <div class="content-section">
         <h3>1. Get your API key</h3>
-        <p>Sign up at <strong>dashboard.virtusai.com</strong> and navigate to <strong>Settings &rarr; API Keys</strong>. Click <strong>Create new key</strong>, give it a descriptive name, and copy the generated key. Store it securely — you will not be able to view it again.</p>
+        <p>Sign up at <strong>dashboard.virtusoperandi.com</strong> and navigate to <strong>Settings &rarr; API Keys</strong>. Click <strong>Create new key</strong>, give it a descriptive name, and copy the generated key. Store it securely — you will not be able to view it again.</p>
         <h3>2. Install the SDK</h3>
-        <p>We offer official SDKs for Python, Node.js, Go, and Java. Choose the one that fits your stack and install it with your package manager.</p>
+        <p>We offer official SDKs for Python, Node.js, .NET, and Java. The .NET SDK provides native integration with DELMIA Apriso's .NET-based architecture. Choose the one that fits your stack and install it with your package manager.</p>
         <h3>3. Make your first request</h3>
-        <p>Initialize the client with your API key and send a chat request to the Command R+ model. The response object contains the generated text, token usage, and any cited sources.</p>
+        <p>Initialize the client with your API key and send a code generation request for an Apriso MboCommand. The response contains the generated code, parameter mappings, and validation results.</p>
       </div>
       <div class="code-block">
 <pre><span class="cm"># 1. Install the Python SDK</span>
-pip install virtus-ai
+pip install virtusoperandi
 
 <span class="cm"># 2. Set your API key as an environment variable</span>
 <span class="kw">export</span> VIRTUS_API_KEY=<span class="str">"your_api_key_here"</span>
 
-<span class="cm"># 3. Make your first request</span>
+<span class="cm"># 3. Generate an Apriso MboCommand</span>
 <span class="kw">import</span> os
-<span class="kw">from</span> virtus <span class="kw">import</span> Client
+<span class="kw">from</span> virtusoperandi <span class="kw">import</span> Client
 
-co = Client(os.environ[<span class="str">"VIRTUS_API_KEY"</span>])
+client = Client(os.environ[<span class="str">"VIRTUS_API_KEY"</span>])
 
-response = co.<span class="fn">chat</span>(
-    model=<span class="str">"command-r-plus"</span>,
-    message=<span class="str">"Explain retrieval-augmented generation in two sentences."</span>
+response = client.<span class="fn">generate</span>(
+    target=<span class="str">"apriso"</span>,
+    prompt=<span class="str">"Create an MboCommand to log production output with lot tracking"</span>,
+    context={<span class="str">"module"</span>: <span class="str">"Production"</span>, <span class="str">"version"</span>: <span class="str">"2024.1"</span>}
 )
 
-<span class="fn">print</span>(response.text)</pre>
+<span class="fn">print</span>(response.code)</pre>
       </div>
     </div>
   </section>
 
-  <!-- Core Concepts -->
+  <!-- DELMIA Apriso Integration Guide -->
   <section class="section reveal-up">
-    <h2 class="heading-lg">Core Concepts</h2>
+    <h2 class="heading-lg">DELMIA Apriso Integration Guide</h2>
     <div class="gold-divider"></div>
     <div class="content-section">
-      <p>Before you start building, familiarize yourself with the foundational concepts that govern how the VirtusAI API works. Understanding these will help you build robust, production-ready integrations.</p>
+      <p>VirtusOperandi connects directly to your DELMIA Apriso environment to provide AI-powered code generation, natural language queries against production data, and predictive analytics. Understanding these integration points will help you build robust, production-ready solutions.</p>
     </div>
     <div class="content-grid">
       <div class="feature-list">
@@ -91,54 +92,51 @@ response = co.<span class="fn">chat</span>(
           <div class="feature-list__bullet"></div>
           <div class="feature-list__text">
             <h4>Authentication</h4>
-            <p>All API requests require a valid API key passed in the <code>Authorization</code> header as a Bearer token. Keys can be scoped to specific endpoints and rotated from the dashboard without downtime. We recommend using environment variables to keep keys out of your source code.</p>
+            <p>All API requests require a valid API key passed in the <code>Authorization</code> header as a Bearer token. For on-premise deployments, keys are managed through your local VirtusOperandi gateway. Keys can be scoped to specific Apriso environments and rotated from the dashboard without downtime.</p>
           </div>
         </div>
         <div class="feature-list__item">
           <div class="feature-list__bullet"></div>
           <div class="feature-list__text">
-            <h4>Rate Limits</h4>
-            <p>Rate limits are applied per API key and vary by plan. Free-tier keys allow 100 requests per minute; production keys support up to 10,000 RPM. Exceeding the limit returns a <code>429 Too Many Requests</code> response with a <code>Retry-After</code> header indicating when you can retry.</p>
+            <h4>MboCommand AI Generation</h4>
+            <p>The <code>/generate</code> endpoint creates production-ready MboCommand code from natural language descriptions. Specify your Apriso module, version, and business context. The AI understands FlexNet operations, process flows, and standard Apriso data structures to generate validated, deployable code.</p>
           </div>
         </div>
         <div class="feature-list__item">
           <div class="feature-list__bullet"></div>
           <div class="feature-list__text">
-            <h4>Error Handling</h4>
-            <p>The API uses standard HTTP status codes. Successful requests return <code>200</code>. Client errors return <code>4xx</code> codes with a JSON body containing an <code>error</code> object with <code>type</code> and <code>message</code> fields. Server errors return <code>5xx</code> codes — retry these with exponential backoff.</p>
+            <h4>Operator Assistant Setup</h4>
+            <p>Configure the Operator Assistant to provide shop-floor workers with natural language access to work instructions, quality procedures, and production status. The assistant integrates with Apriso screens and can be embedded directly into operator terminals via our lightweight JavaScript widget or .NET control.</p>
           </div>
         </div>
         <div class="feature-list__item">
           <div class="feature-list__bullet"></div>
           <div class="feature-list__text">
-            <h4>Streaming</h4>
-            <p>For chat endpoints, enable streaming by setting <code>stream: true</code> in your request. The API will return a stream of server-sent events (SSE), each containing a partial response token. This dramatically reduces time-to-first-token and improves perceived latency for end users.</p>
+            <h4>Analytics Configuration</h4>
+            <p>Connect VirtusOperandi Analytics to your Apriso data warehouse to enable real-time OEE dashboards, predictive maintenance alerts, and quality trend analysis. Configure data pipelines through the dashboard or programmatically via the <code>/analyze</code> endpoint. Supports both cloud and on-premise Apriso deployments.</p>
           </div>
         </div>
       </div>
       <div class="code-block">
-<pre><span class="cm"># Streaming example</span>
-<span class="kw">from</span> virtus <span class="kw">import</span> Client
+<pre><span class="cm"># Query production data in natural language</span>
+<span class="kw">from</span> virtusoperandi <span class="kw">import</span> Client
 
-co = Client(<span class="str">"YOUR_API_KEY"</span>)
+client = Client(<span class="str">"YOUR_API_KEY"</span>)
 
-<span class="kw">for</span> event <span class="kw">in</span> co.<span class="fn">chat_stream</span>(
-    model=<span class="str">"command-r-plus"</span>,
-    message=<span class="str">"Write a product brief."</span>
-):
-    <span class="kw">if</span> event.type == <span class="str">"text-generation"</span>:
-        <span class="fn">print</span>(event.text, end=<span class="str">""</span>)
+<span class="cm"># Natural language query against Apriso</span>
+result = client.<span class="fn">query</span>(
+    environment=<span class="str">"production"</span>,
+    question=<span class="str">"What was the OEE for Line 3 last shift?"</span>
+)
+<span class="fn">print</span>(result.answer, result.data)
 
-<span class="cm"># Error handling example</span>
-<span class="kw">try</span>:
-    response = co.<span class="fn">chat</span>(
-        model=<span class="str">"command-r-plus"</span>,
-        message=<span class="str">"Hello"</span>
-    )
-<span class="kw">except</span> virtus.RateLimitError <span class="kw">as</span> e:
-    <span class="fn">print</span>(<span class="str">f"Rate limited. Retry after {e.retry_after}s"</span>)
-<span class="kw">except</span> virtus.APIError <span class="kw">as</span> e:
-    <span class="fn">print</span>(<span class="str">f"API error: {e.message}"</span>)</pre>
+<span class="cm"># Predictive maintenance check</span>
+prediction = client.<span class="fn">predict</span>(
+    asset_id=<span class="str">"CNC-4200"</span>,
+    model=<span class="str">"maintenance-v2"</span>
+)
+<span class="fn">print</span>(<span class="str">f"Next maintenance: {prediction.recommended_date}"</span>)
+<span class="fn">print</span>(<span class="str">f"Confidence: {prediction.confidence}"</span>)</pre>
       </div>
     </div>
   </section>
@@ -148,24 +146,24 @@ co = Client(<span class="str">"YOUR_API_KEY"</span>)
     <h2 class="heading-lg">API Endpoints</h2>
     <div class="gold-divider"></div>
     <div class="content-section">
-      <p>The VirtusAI API exposes four primary endpoints, each designed for a specific class of AI task. All endpoints accept JSON request bodies and return JSON responses.</p>
+      <p>The VirtusOperandi API exposes four primary endpoints, each designed for a specific class of manufacturing AI task. All endpoints accept JSON request bodies and return JSON responses.</p>
     </div>
     <div class="card-grid">
       <div class="info-card">
-        <h3>Chat</h3>
-        <p>Generate conversational responses with optional document grounding, multi-turn history, and citation support. Ideal for assistants, summarization, and content generation. Supports both synchronous and streaming modes.</p>
+        <h3>Generate</h3>
+        <p>AI-powered code generation for DELMIA Apriso. Create MboCommands, process flows, screen configurations, and integration scripts from natural language descriptions. Supports Apriso-specific validation and best-practice enforcement.</p>
       </div>
       <div class="info-card">
-        <h3>Embed</h3>
-        <p>Transform text into dense vector representations with Embed v4. Supports input types of <code>search_document</code> and <code>search_query</code> for asymmetric retrieval. Returns 1024-dimensional float arrays optimized for cosine similarity.</p>
+        <h3>Query</h3>
+        <p>Natural language queries against your production data. Ask questions about OEE, cycle times, defect rates, and inventory levels in plain English. Returns structured data with source attribution from your Apriso environment.</p>
       </div>
       <div class="info-card">
-        <h3>Rerank</h3>
-        <p>Reorder a list of candidate documents by relevance to a given query. Returns a relevance score for each document, enabling you to surface the most pertinent results. Pairs perfectly with Embed for two-stage retrieval pipelines.</p>
+        <h3>Predict</h3>
+        <p>Predictive maintenance and quality analytics. Submit sensor data, production metrics, or equipment telemetry to receive failure predictions, quality forecasts, and recommended maintenance schedules with confidence intervals.</p>
       </div>
       <div class="info-card">
-        <h3>Classify</h3>
-        <p>Categorize text inputs into predefined classes using few-shot examples or fine-tuned models. Supports multi-label classification, confidence scores, and batch processing for high-throughput labeling workflows.</p>
+        <h3>Analyze</h3>
+        <p>Real-time OEE and production analytics. Compute availability, performance, and quality metrics across lines, shifts, and time periods. Supports drill-down analysis, trend detection, and automated root cause identification.</p>
       </div>
     </div>
   </section>
@@ -175,24 +173,24 @@ co = Client(<span class="str">"YOUR_API_KEY"</span>)
     <h2 class="heading-lg">Best Practices</h2>
     <div class="gold-divider"></div>
     <div class="content-section">
-      <p>Follow these recommendations to build reliable, performant integrations with the VirtusAI API.</p>
+      <p>Follow these recommendations to build reliable, performant integrations with the VirtusOperandi API in your manufacturing environment.</p>
     </div>
     <div class="card-grid">
       <div class="info-card">
-        <h3>Use environment variables</h3>
-        <p>Never hardcode API keys in your source code. Store them in environment variables or a secrets manager like AWS Secrets Manager, HashiCorp Vault, or your CI/CD platform's secret storage. Rotate keys periodically and use scoped keys for different environments.</p>
+        <h3>Secure your credentials</h3>
+        <p>Never hardcode API keys in your source code or Apriso configurations. Store them in environment variables or a secrets manager. For on-premise deployments, use the VirtusOperandi gateway's built-in credential vault. Rotate keys periodically and use scoped keys for different Apriso environments.</p>
       </div>
       <div class="info-card">
-        <h3>Implement retries with backoff</h3>
-        <p>Transient errors happen. Implement exponential backoff with jitter for <code>429</code> and <code>5xx</code> responses. Our SDKs handle this automatically with configurable retry counts and maximum wait times. For custom HTTP clients, start with a 1-second delay and double on each retry.</p>
+        <h3>Validate generated code</h3>
+        <p>Always review AI-generated MboCommands before deploying to production. Use the <code>validate: true</code> parameter to run automated checks against your Apriso schema. Test in a staging environment first, and leverage the built-in diff view to compare generated code against existing implementations.</p>
       </div>
       <div class="info-card">
-        <h3>Optimize token usage</h3>
-        <p>Be concise with prompts and system messages. Use the <code>max_tokens</code> parameter to cap response length. For document grounding, pre-filter documents to only the most relevant chunks — sending fewer, higher-quality documents produces better results at lower cost.</p>
+        <h3>Optimize for shop-floor latency</h3>
+        <p>For operator-facing queries, use the streaming mode to reduce time-to-first-response. Cache frequently accessed production metrics locally. For air-gapped environments, deploy the VirtusOperandi edge runtime to serve predictions without external connectivity.</p>
       </div>
       <div class="info-card">
-        <h3>Monitor and log requests</h3>
-        <p>Log request IDs, latencies, and token counts for every API call. Use the <code>x-request-id</code> response header for debugging with our support team. Set up alerts for elevated error rates and track usage against your plan limits through the dashboard analytics page.</p>
+        <h3>Monitor and audit</h3>
+        <p>Log all API interactions for regulatory compliance. Use the <code>x-request-id</code> header for traceability. Set up alerts for elevated error rates and track usage against your plan limits. All requests are audit-logged for FDA 21 CFR Part 11 and ISA/IEC 62443 compliance.</p>
       </div>
     </div>
   </section>
@@ -201,64 +199,64 @@ co = Client(<span class="str">"YOUR_API_KEY"</span>)
   <section class="section reveal-up" style="text-align:center;">
     <h2 class="heading-lg">Ready to build?</h2>
     <div class="gold-divider"></div>
-    <p>Get your API key and start integrating VirtusAI in minutes.</p>
+    <p>Get your API key and start integrating VirtusOperandi with your Apriso environment in minutes.</p>
     <a href="contact.html" class="btn btn--primary">Get Started</a>
   </section>
 
 </div>
 
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
-        <p>Building the future of enterprise AI — private, secure, and customizable.</p>
-      </div>
-      <div class="footer-col">
-        <h5>Products</h5>
-        <ul>
-          <li><a href="command-r-plus.html">Command R+</a></li>
-          <li><a href="command-r.html">Command R</a></li>
-          <li><a href="embed-v4.html">Embed v4</a></li>
-          <li><a href="rerank.html">Rerank</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Solutions</h5>
-        <ul>
-          <li><a href="financial-services.html">Financial Services</a></li>
-          <li><a href="healthcare.html">Healthcare</a></li>
-          <li><a href="public-sector.html">Public Sector</a></li>
-          <li><a href="enterprise.html">Enterprise</a></li>
-          <li><a href="manufacturing.html">Manufacturing</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Developers</h5>
-        <ul>
-          <li><a href="documentation.html">Documentation</a></li>
-          <li><a href="api-reference.html">API Reference</a></li>
-          <li><a href="sdks.html">SDKs</a></li>
-          <li><a href="community.html">Community</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Company</h5>
-        <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="careers.html">Careers</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav__logo">Virtus<span>Operandi</span></a>
+      <p>AI assistants for DELMIA Apriso and manufacturing operations — empowering developers and operators.</p>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 VirtusAI. All rights reserved.</span>
-      <div class="footer-bottom__links">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="security.html">Security</a>
-      </div>
+    <div class="footer-col">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="developer-assistant.html">Developer Assistant</a></li>
+        <li><a href="operator-assistant.html">Operator Assistant</a></li>
+        <li><a href="integrations.html">Integrations</a></li>
+        <li><a href="analytics.html">Analytics</a></li>
+      </ul>
     </div>
-  </footer>
+    <div class="footer-col">
+      <h5>Solutions</h5>
+      <ul>
+        <li><a href="predictive-maintenance.html">Predictive Maintenance</a></li>
+        <li><a href="quality-management.html">Quality Management</a></li>
+        <li><a href="production-optimization.html">Production Optimization</a></li>
+        <li><a href="supply-chain.html">Supply Chain</a></li>
+        <li><a href="compliance.html">Compliance</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Developers</h5>
+      <ul>
+        <li><a href="documentation.html">Documentation</a></li>
+        <li><a href="api-reference.html">API Reference</a></li>
+        <li><a href="sdks.html">SDKs</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 VirtusOperandi. All rights reserved.</span>
+    <div class="footer-bottom__links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="security.html">Security</a>
+    </div>
+  </div>
+</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>

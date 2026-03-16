@@ -1,5 +1,5 @@
 /* ============================================
-   VirtusAI v2 — Shared Page Scripts
+   VirtusOperandi — Shared Page Scripts
    Used on all inner pages (not home)
    ============================================ */
 

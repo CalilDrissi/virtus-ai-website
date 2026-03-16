@@ -1,5 +1,5 @@
 /* ============================================
-   VirtusAI v2 — Main Scripts
+   VirtusOperandi — Main Scripts
    GSAP + ScrollTrigger + Lenis
    ============================================ */
 
@@ -72,13 +72,13 @@
   let dataFragments = [];
 
   const DATA_STRINGS = [
-    'thinking...', 'reasoning ▸', 'parsing query', 'token: 0.94',
-    'context: 128K', 'attention ↗', 'embedding...', 'searching docs',
-    'confidence: 97%', 'generating...', 'chain-of-thought', 'retrieving',
-    'P(next) = 0.89', 'layer 47/96', 'decoding...', 'verifying',
-    'cross-reference', 'inference ▸▸', 'synthesizing', 'ranking results',
-    'fact-check ✓', 'summarizing', 'context window', 'logits → softmax',
-    'beam search', 'self-attention', 'evaluating...', 'planning steps',
+    'MboCommand ▸', 'OEE: 87.3%', 'Apriso query...', 'FlexNet bind',
+    'batch: B-4092', 'cycle: 42.1s', 'WO-2847 active', 'yield: 98.2%',
+    'sensor: OK', 'SPC check ✓', 'schedule opt...', '3DEXP sync',
+    'routing: R-19', 'defect: 0.02%', 'MTBF: 847h', 'MES → ERP',
+    'operation: 12/15', 'recipe: v3.2', 'traceability ▸', 'ISA-95 L3',
+    'downtime: 0m', 'vibration: OK', 'quality gate ✓', 'BOM verified',
+    'lot track...', 'OPC-UA read', 'dispatching...', 'maintenance ▸',
   ];
   const NODE_COUNT = 280;
   const CONNECT_DIST = 200;
@@ -579,10 +579,10 @@
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
     const series = [
-      { name: 'Efficiency', color: '#a78bfa', data: [32, 38, 44, 52, 58, 63, 68, 72, 76, 80, 83, 85], visible: true, progress: 0 },
-      { name: 'Cost Savings', color: '#60a5fa', data: [15, 22, 30, 38, 44, 50, 55, 60, 64, 67, 70, 72], visible: true, progress: 0 },
-      { name: 'Speed', color: '#34d399', data: [20, 30, 40, 50, 58, 65, 72, 78, 82, 86, 88, 90], visible: true, progress: 0 },
-      { name: 'Accuracy', color: '#fbbf24', data: [60, 65, 70, 74, 78, 82, 85, 88, 90, 91, 93, 94], visible: true, progress: 0 },
+      { name: 'OEE', color: '#a78bfa', data: [62, 65, 69, 73, 76, 79, 82, 84, 86, 88, 90, 92], visible: true, progress: 0 },
+      { name: 'Downtime Reduction', color: '#60a5fa', data: [10, 18, 28, 36, 42, 48, 53, 56, 58, 59, 60, 60], visible: true, progress: 0 },
+      { name: 'Dev Velocity', color: '#34d399', data: [15, 30, 48, 62, 72, 80, 85, 88, 90, 92, 94, 95], visible: true, progress: 0 },
+      { name: 'Quality Yield', color: '#fbbf24', data: [85, 87, 89, 91, 92, 93, 94, 95, 96, 97, 97, 98], visible: true, progress: 0 },
     ];
 
     let hoveredPoint = null;
@@ -871,39 +871,39 @@
   // ── Services Showcase (Interactive Tabs) ─────
   const servicesData = [
     {
-      title: 'AI Research',
-      desc: 'Pioneering research in large language models, retrieval-augmented generation, and multimodal AI. Our team publishes at top conferences and translates breakthroughs directly into products.',
-      bullets: ['200+ published papers', 'Breakthrough RAG architectures', 'Multilingual model training at scale'],
-      img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=500&fit=crop',
-      link: 'about.html',
-    },
-    {
-      title: 'Foundation Models',
-      desc: 'Purpose-built models for generation, embeddings, search, and reranking. Designed from the ground up for enterprise workloads with unmatched accuracy and efficiency.',
-      bullets: ['4 specialized models', '128K context window', '23 languages natively supported'],
-      img: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&h=500&fit=crop',
-      link: 'products.html',
-    },
-    {
-      title: 'Developer Platform',
-      desc: 'Powerful APIs, SDKs in 4 languages, and comprehensive documentation. Ship your first API call in minutes and scale to billions.',
-      bullets: ['RESTful API + SDKs', 'Streaming & batch modes', '99.99% uptime SLA'],
+      title: 'Apriso Developer Assistant',
+      desc: 'AI that understands the DELMIA Apriso data model, MboCommand framework, and FlexNet architecture. Generate operation bindings, customize screens, write business logic, and debug Apriso workflows — all through natural language prompts.',
+      bullets: ['MboCommand & FlexNet code generation', '3DEXPERIENCE API integration scaffolding', 'Apriso screen & workflow customization'],
       img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=500&fit=crop',
-      link: 'developers.html',
+      link: 'developer-assistant.html',
     },
     {
-      title: 'Enterprise Security',
-      desc: 'SOC 2 Type II certified, GDPR compliant, and HIPAA-ready. Zero data retention by default — your data is never used for training.',
-      bullets: ['End-to-end encryption', 'Customer-managed keys', 'Full audit logging'],
-      img: 'https://images.unsplash.com/photo-1563986768609-322da13575f2?w=800&h=500&fit=crop',
-      link: 'security.html',
+      title: 'Operator Assistant',
+      desc: 'Natural language interface for shop floor operators. Query production data, get guided troubleshooting steps, receive anomaly alerts, and access dynamic work instructions — all within the Apriso operator console.',
+      bullets: ['Natural language production queries', 'Guided troubleshooting & anomaly alerts', 'Voice-driven digital work instructions'],
+      img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=500&fit=crop',
+      link: 'operator-assistant.html',
     },
     {
-      title: 'Flexible Deployment',
-      desc: 'Deploy anywhere — managed cloud, dedicated VPC, or fully on-premise. Air-gapped environments supported for maximum data sovereignty.',
-      bullets: ['Cloud, VPC, or on-prem', 'Kubernetes-native', 'Multi-region support'],
-      img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=500&fit=crop',
-      link: 'enterprise.html',
+      title: 'Predictive Maintenance',
+      desc: 'Analyze sensor data, vibration patterns, and historical maintenance logs from DELMIA Apriso to predict equipment failures before they cause unplanned downtime. AI recommends precise maintenance windows that minimize production disruption.',
+      bullets: ['Sensor anomaly detection via OPC-UA/MQTT', 'MTBF/MTTR prediction models', 'Automated work order generation in Apriso'],
+      img: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?w=800&h=500&fit=crop',
+      link: 'predictive-maintenance.html',
+    },
+    {
+      title: 'Quality Intelligence',
+      desc: 'Move from reactive quality control to predictive quality management. Analyze Apriso process parameters, SPC data, and environmental conditions to predict defects before they occur — reducing scrap rates and first-pass yield losses.',
+      bullets: ['Real-time SPC analysis & alerts', 'Defect prediction from process parameters', 'Automated non-conformance reporting'],
+      img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&h=500&fit=crop',
+      link: 'quality-management.html',
+    },
+    {
+      title: 'Production Optimization',
+      desc: 'AI-optimized scheduling that balances capacity, material availability, due dates, and changeover costs across your Apriso production environment. When disruptions occur, VirtusOperandi recalculates the optimal schedule in real time.',
+      bullets: ['Dynamic scheduling & Just-In-Sequencing', 'OEE root cause analysis', 'Real-time production dashboard insights'],
+      img: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&h=500&fit=crop',
+      link: 'production-optimization.html',
     },
   ];
 
@@ -941,32 +941,39 @@
   // ── Industries Interactive ─────────────────
   const industriesData = [
     {
-      title: 'Financial Services',
-      desc: 'AI that understands the language of finance. Risk modeling, compliance automation, and real-time market analysis — powered by models trained on financial data.',
-      stats: [{ val: '120+', label: 'Institutions' }, { val: '2B+', label: 'Compliance checks' }, { val: '99.2%', label: 'Accuracy' }],
-      img: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=500&fit=crop',
-      link: 'financial-services.html',
+      title: 'DELMIA Apriso',
+      desc: 'Our flagship integration. Full AI coverage for DELMIA Apriso — from MboCommand scripting and FlexNet customization for developers, to natural-language production queries and guided work instructions for operators. Connects to 3DEXPERIENCE platform and virtual twin environments.',
+      stats: [{ val: '90%', label: 'Feature coverage' }, { val: '5x', label: 'Faster dev cycles' }, { val: '3DEXP', label: 'Native integration' }],
+      img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=500&fit=crop',
+      link: 'integrations.html',
     },
     {
-      title: 'Healthcare',
-      desc: 'Purpose-built AI for healthcare organizations. Clinical documentation, drug discovery, and patient engagement — all within HIPAA-compliant environments.',
-      stats: [{ val: '85%', label: 'Time saved' }, { val: '10x', label: 'Faster research' }, { val: '96.8%', label: 'Coding accuracy' }],
-      img: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=500&fit=crop',
-      link: 'healthcare.html',
+      title: 'Siemens Opcenter',
+      desc: 'AI layer for Siemens Opcenter environments. Integrate with PLM, Tecnomix digital twin simulations, and Mendix low-code platform. Generate Opcenter configurations, analyze production data, and provide operator guidance across Siemens manufacturing stacks.',
+      stats: [{ val: '88.3', label: 'ABI MES Score' }, { val: 'PLM', label: 'Integration' }, { val: 'Mendix', label: 'Low-code ready' }],
+      img: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&h=500&fit=crop',
+      link: 'integrations.html',
     },
     {
-      title: 'Public Sector',
-      desc: 'Modernize government operations with AI that meets the highest standards for security, data sovereignty, and compliance. Deploy on-premise or air-gapped.',
-      stats: [{ val: '15x', label: 'Throughput' }, { val: '70%', label: 'Faster response' }, { val: '23', label: 'Languages' }],
-      img: 'https://images.unsplash.com/photo-1523292562811-8fa7962a78c8?w=800&h=500&fit=crop',
-      link: 'public-sector.html',
-    },
-    {
-      title: 'Manufacturing',
-      desc: 'AI-powered Manufacturing Operations Management. Optimize production scheduling, predictive maintenance, and quality control across your entire shop floor — from MES integration to real-time OEE tracking.',
-      stats: [{ val: '35%', label: 'OEE improvement' }, { val: '60%', label: 'Less downtime' }, { val: '4.2x', label: 'Faster MOM cycles' }],
+      title: 'Rockwell Plex',
+      desc: 'Connect VirtusOperandi to Rockwell\'s Plex Smart Manufacturing Platform. AI-enhanced demand forecasting with Demand Caster, intelligent analytics via Plex Insight, and operator assistance across the SaaS-based MES and ERP suite.',
+      stats: [{ val: '85.9', label: 'ABI MES Score' }, { val: 'SaaS', label: 'Cloud-native' }, { val: 'ERP+MES', label: 'Unified suite' }],
       img: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?w=800&h=500&fit=crop',
-      link: 'manufacturing.html',
+      link: 'integrations.html',
+    },
+    {
+      title: 'Tulip',
+      desc: 'Enhance Tulip\'s Frontline Operations Platform with VirtusOperandi AI. Extend the Frontline Copilot with manufacturing-specific intelligence, augment no-code app building with AI-generated logic, and add predictive maintenance to Tulip\'s native ML capabilities.',
+      stats: [{ val: '82.9', label: 'ABI MES Score' }, { val: 'No-code', label: 'App platform' }, { val: 'ML', label: 'Native analytics' }],
+      img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&h=500&fit=crop',
+      link: 'integrations.html',
+    },
+    {
+      title: 'Critical Manufacturing',
+      desc: 'AI assistant for Critical Manufacturing\'s MOM platform. Enhance Cortex AI chatbot capabilities, optimize advanced planning and scheduling, and provide real-time process optimization for high-tech discrete manufacturing in semiconductors, electronics, and medical devices.',
+      stats: [{ val: '77.8', label: 'ABI MES Score' }, { val: 'Semicon', label: 'Specialty' }, { val: 'ML', label: 'Real-time opt.' }],
+      img: 'https://images.unsplash.com/photo-1563986768609-322da13575f2?w=800&h=500&fit=crop',
+      link: 'integrations.html',
     },
   ];
 
@@ -1050,25 +1057,25 @@
   }
 
   const aiResponses = {
-    'What makes Command R+ different?':
-      'Command R+ is our flagship 104B parameter model with 128K context, designed specifically for enterprise RAG workflows. It excels at complex multi-step reasoning, supports 23 languages natively, and achieves 94.2% on our internal benchmarks — outperforming competitors on real-world enterprise tasks.',
-    'How do you handle data privacy?':
-      'Privacy is non-negotiable. We offer zero data retention by default — your prompts and completions are never stored or used for training. We\'re SOC 2 Type II certified, GDPR compliant, and support fully private VPC deployments. Your data never leaves your environment.',
-    'Can I deploy on-premise?':
-      'Absolutely. We support cloud API, dedicated VPC, and full on-premise deployment via our Virtus Container Runtime. On-prem supports air-gapped environments, custom hardware acceleration, and integrates with your existing Kubernetes infrastructure.',
+    'Generate an Apriso operation binding for batch tracking':
+      'Here\'s an MboCommand operation binding for batch tracking in DELMIA Apriso:\n\n`CreateOperationBinding("BatchTrack", "Production.BatchRecord", BindingType.Execute)`\n\nThis creates a binding to the BatchRecord business object with Execute permissions. You\'ll want to add input parameters for BatchID, WorkOrderRef, and OperationSequence. I can generate the full FlexNet screen integration too — just ask.',
+    'What\'s the OEE on Line 3 right now?':
+      'Line 3 current OEE: **87.3%** (Availability: 92.1% | Performance: 96.8% | Quality: 98.0%). This is 2.1% above the monthly target. The primary loss factor this shift is minor stoppages on Station 3B — 4 occurrences totaling 12 minutes. Vibration sensor on Motor M-3B-07 shows a trending pattern — I recommend scheduling preventive maintenance within the next 72 hours.',
+    'How do I create a custom MboCommand in DELMIA Apriso?':
+      'To create a custom MboCommand in Apriso:\n\n1. Define your command class extending `MboCommandBase`\n2. Register input/output parameters via `DefineParameters()`\n3. Implement business logic in `Execute()`\n4. Register the command in FlexNet via the Command Registry\n5. Bind to an Apriso screen or workflow trigger\n\nI can generate the full boilerplate code for your specific use case. What operation do you need the MboCommand to perform?',
   };
 
   const defaultResponses = [
-    'That\'s a great question. Our models are designed to handle complex enterprise workloads with industry-leading accuracy and security. Would you like to know more about a specific model or capability?',
-    'I\'d be happy to help with that. VirtusAI offers a full stack of models — from generation to embeddings to reranking — all accessible via a single API. What specific use case are you exploring?',
-    'Interesting question! Our platform supports fine-tuning, RAG connectors, and multi-model orchestration out of the box. Let me know what you\'d like to dive deeper into.',
+    'Great question. VirtusOperandi connects directly to your DELMIA Apriso environment — I can help with MboCommand scripting, FlexNet customization, production data queries, or operator guidance. What specific area are you working on?',
+    'I can help with that. Whether you\'re developing Apriso customizations, analyzing production data, or looking to optimize your MOM workflows, I have deep knowledge of the DELMIA Apriso architecture. What do you need?',
+    'Let me assist with that. I understand the DELMIA Apriso data model, 3DEXPERIENCE APIs, and manufacturing operations patterns. Tell me more about your specific scenario and I\'ll provide targeted guidance.',
   ];
 
   function addMessage(text, isUser) {
     const msg = document.createElement('div');
     msg.className = `chatbox__msg chatbox__msg--${isUser ? 'user' : 'ai'}`;
     msg.innerHTML = `
-      <div class="chatbox__avatar">${isUser ? 'U' : 'V'}</div>
+      <div class="chatbox__avatar">${isUser ? 'U' : 'O'}</div>
       <div class="chatbox__bubble"><p>${text}</p></div>
     `;
     chatMessages.appendChild(msg);

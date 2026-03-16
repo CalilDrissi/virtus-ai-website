@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Products — VirtusAI</title>
+  <title>Products — VirtusOperandi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@200,300,400,500&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 
   <!-- Navigation -->
   <nav class="nav nav--scrolled" id="nav">
-    <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+    <a href="index.html" class="nav__logo">Virtus<span>Operandi</span></a>
     <div class="nav__links">
       <a href="products.html" aria-current="page">Products</a>
       <a href="solutions.html">Solutions</a>
@@ -35,60 +35,62 @@
   <!-- Page Header -->
   <section class="page-header">
     <p class="overline">Products</p>
-    <h1>AI that works for your business</h1>
-    <p>From foundation models to deployment infrastructure — everything you need to build, customize, and scale AI in production.</p>
+    <h1>AI products for manufacturing</h1>
+    <p>Purpose-built AI assistants for DELMIA Apriso and manufacturing operations — from development to the shop floor.</p>
   </section>
 
-  <!-- The VirtusAI Platform -->
+  <!-- Developer Assistant -->
   <section class="section">
     <div class="page-content">
       <div class="content-section">
         <div class="content-grid reveal-up">
           <div>
-            <h2>The VirtusAI Platform</h2>
-            <p>A single, unified platform for text generation, embeddings, search, classification, and multi-step reasoning — optimized for enterprise workloads.</p>
+            <h2>Developer Assistant</h2>
+            <p>AI-powered development tools for DELMIA Apriso engineers. Accelerate MboCommand scripting, FlexNet configuration, and 3DEXPERIENCE platform integration with intelligent code assistance and deep platform knowledge.</p>
             <div class="feature-list">
               <div class="feature-list__item">
                 <div class="feature-list__bullet"></div>
                 <div class="feature-list__text">
-                  <h4>No cold starts</h4>
-                  <p>Models are always warm and ready to serve. Zero spin-up time means your applications respond instantly, every time.</p>
+                  <h4>MboCommand Scripting</h4>
+                  <p>Generate, debug, and optimize MboCommand scripts with AI that understands Apriso's data model, business logic, and best practices.</p>
                 </div>
               </div>
               <div class="feature-list__item">
                 <div class="feature-list__bullet"></div>
                 <div class="feature-list__text">
-                  <h4>Auto-scaling</h4>
-                  <p>Handles traffic spikes without manual intervention. Scales from zero to thousands of requests per second seamlessly.</p>
+                  <h4>FlexNet Configuration</h4>
+                  <p>Streamline FlexNet screen design, workflow configuration, and operation management with context-aware suggestions and validation.</p>
                 </div>
               </div>
               <div class="feature-list__item">
                 <div class="feature-list__bullet"></div>
                 <div class="feature-list__text">
-                  <h4>Multi-region</h4>
-                  <p>Deploy globally with data residency controls. Run inference close to your users with built-in compliance for every region.</p>
+                  <h4>3DEXPERIENCE Integration</h4>
+                  <p>Simplify integration with the 3DEXPERIENCE platform — connect Apriso to PLM, quality, and supply chain modules with pre-built patterns and guided workflows.</p>
                 </div>
               </div>
             </div>
+            <a href="developer-assistant.html" class="btn btn--outline" style="margin-top:1.5rem;">Learn more</a>
           </div>
           <div class="code-block">
-            <pre><span class="cm"># One API, infinite possibilities</span>
+            <pre><span class="cm"># VirtusOperandi Developer Assistant</span>
 
-<span class="kw">from</span> virtus <span class="kw">import</span> Client
+<span class="kw">from</span> virtusoperandi <span class="kw">import</span> Client
 
-co = Client(<span class="str">"YOUR_API_KEY"</span>)
+vo = Client(<span class="str">"YOUR_API_KEY"</span>)
 
-<span class="cm"># Generate text</span>
-response = co.<span class="fn">chat</span>(
-    model=<span class="str">"command-r-plus"</span>,
-    message=<span class="str">"Summarize the key risks"</span>,
-    documents=risk_reports
+<span class="cm"># Generate MboCommand script</span>
+response = vo.<span class="fn">assist</span>(
+    context=<span class="str">"apriso-developer"</span>,
+    message=<span class="str">"Create an MboCommand to track
+    WIP across production lines"</span>,
+    platform=<span class="str">"delmia-apriso"</span>
 )
 
-<span class="cm"># Embed for search</span>
-embeddings = co.<span class="fn">embed</span>(
-    texts=documents,
-    model=<span class="str">"embed-v4"</span>
+<span class="cm"># Validate FlexNet config</span>
+validation = vo.<span class="fn">validate</span>(
+    config=flexnet_screen,
+    rules=<span class="str">"apriso-best-practices"</span>
 )</pre>
           </div>
         </div>
@@ -96,117 +98,109 @@ embeddings = co.<span class="fn">embed</span>(
     </div>
   </section>
 
-  <!-- Our Models -->
+  <!-- Operator Assistant -->
+  <section class="section">
+    <div class="page-content">
+      <div class="content-section">
+        <div class="content-grid content-grid--reverse reveal-up">
+          <div>
+            <h2>Operator Assistant</h2>
+            <p>AI for the shop floor. Empower production operators with natural language queries, guided troubleshooting, and intelligent work instructions — all integrated directly into DELMIA Apriso.</p>
+            <div class="feature-list">
+              <div class="feature-list__item">
+                <div class="feature-list__bullet"></div>
+                <div class="feature-list__text">
+                  <h4>Natural Language Queries</h4>
+                  <p>Operators ask questions in plain language and get instant answers from production data, SOPs, and equipment manuals — no training required.</p>
+                </div>
+              </div>
+              <div class="feature-list__item">
+                <div class="feature-list__bullet"></div>
+                <div class="feature-list__text">
+                  <h4>Guided Troubleshooting</h4>
+                  <p>Step-by-step AI-guided resolution for equipment issues, quality deviations, and process exceptions — drawing from historical data and expert knowledge.</p>
+                </div>
+              </div>
+              <div class="feature-list__item">
+                <div class="feature-list__bullet"></div>
+                <div class="feature-list__text">
+                  <h4>Smart Work Instructions</h4>
+                  <p>Dynamic, context-aware work instructions that adapt to the operator's skill level, equipment state, and current production context.</p>
+                </div>
+              </div>
+            </div>
+            <a href="operator-assistant.html" class="btn btn--outline" style="margin-top:1.5rem;">Learn more</a>
+          </div>
+          <div class="info-card">
+            <h3>Operator Impact</h3>
+            <p>Manufacturing teams using the Operator Assistant report 40% faster issue resolution, 60% reduction in operator errors, and 3x faster onboarding for new shop floor personnel. Natural language access to Apriso data eliminates the need for specialized query training.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Supporting Products -->
   <section class="section">
     <div class="page-content">
       <div class="content-section" style="text-align:center;">
-        <h2 class="heading-lg reveal-up">Our Models</h2>
+        <h2 class="heading-lg reveal-up">Supporting Products</h2>
         <div class="gold-divider" style="margin:1rem auto 2rem;"></div>
       </div>
 
       <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
 
-        <!-- Command R+ -->
+        <!-- Integrations -->
         <div class="product-card reveal-up">
           <div class="product-card__image">
-            <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=760&h=400&fit=crop" alt="Command R+ — Flagship model visualization" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=760&h=400&fit=crop" alt="Integrations — MES platform connectivity" loading="lazy">
           </div>
           <div class="product-card__body">
-            <span class="product-card__tag">Flagship</span>
-            <h3 class="product-card__title">Command R+</h3>
-            <p class="product-card__desc">Our most capable model. Excels at complex reasoning, multi-step analysis, and retrieval-augmented generation across 23 languages.</p>
+            <span class="product-card__tag">Connectivity</span>
+            <h3 class="product-card__title">Integrations</h3>
+            <p class="product-card__desc">Connect VirtusOperandi to your manufacturing ecosystem. DELMIA Apriso is our primary platform, with additional support for leading MES and MOM systems.</p>
             <div class="product-card__specs">
               <div class="product-card__spec">
-                <span class="product-card__spec-label">Context</span>
-                <span class="product-card__spec-value">128K</span>
+                <span class="product-card__spec-label">Primary</span>
+                <span class="product-card__spec-value">DELMIA Apriso</span>
               </div>
               <div class="product-card__spec">
-                <span class="product-card__spec-label">Languages</span>
-                <span class="product-card__spec-value">23</span>
+                <span class="product-card__spec-label">Also Supports</span>
+                <span class="product-card__spec-value">Siemens, Rockwell</span>
               </div>
               <div class="product-card__spec">
-                <span class="product-card__spec-label">Benchmark</span>
-                <span class="product-card__spec-value">94.2%</span>
+                <span class="product-card__spec-label">More</span>
+                <span class="product-card__spec-value">Tulip, Critical Mfg</span>
               </div>
             </div>
+            <a href="integrations.html" class="btn btn--outline" style="margin-top:1rem; display:inline-block;">View integrations</a>
           </div>
         </div>
 
-        <!-- Command R -->
+        <!-- Analytics -->
         <div class="product-card reveal-up">
           <div class="product-card__image">
-            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=760&h=400&fit=crop" alt="Command R — Efficient model visualization" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=760&h=400&fit=crop" alt="Analytics — Manufacturing intelligence dashboards" loading="lazy">
           </div>
           <div class="product-card__body">
-            <span class="product-card__tag">Efficient</span>
-            <h3 class="product-card__title">Command R</h3>
-            <p class="product-card__desc">Optimized for production workloads. Lower latency, lower cost — without compromising quality where it matters most.</p>
+            <span class="product-card__tag">Intelligence</span>
+            <h3 class="product-card__title">Analytics</h3>
+            <p class="product-card__desc">Manufacturing intelligence powered by AI. Real-time OEE tracking, predictive dashboards, and automated insights from your Apriso production data.</p>
             <div class="product-card__specs">
               <div class="product-card__spec">
-                <span class="product-card__spec-label">Context</span>
-                <span class="product-card__spec-value">128K</span>
+                <span class="product-card__spec-label">OEE</span>
+                <span class="product-card__spec-value">Real-time</span>
               </div>
               <div class="product-card__spec">
-                <span class="product-card__spec-label">Latency</span>
-                <span class="product-card__spec-value">~200ms</span>
+                <span class="product-card__spec-label">Dashboards</span>
+                <span class="product-card__spec-value">AI-powered</span>
               </div>
               <div class="product-card__spec">
-                <span class="product-card__spec-label">Cost</span>
-                <span class="product-card__spec-value">60% less</span>
+                <span class="product-card__spec-label">Insights</span>
+                <span class="product-card__spec-value">Automated</span>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- Embed v4 -->
-        <div class="product-card reveal-up">
-          <div class="product-card__image">
-            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=760&h=400&fit=crop" alt="Embed v4 — Embeddings model visualization" loading="lazy">
-          </div>
-          <div class="product-card__body">
-            <span class="product-card__tag">Embeddings</span>
-            <h3 class="product-card__title">Embed v4</h3>
-            <p class="product-card__desc">State-of-the-art embeddings for semantic search, classification, and clustering. Supports text and image inputs.</p>
-            <div class="product-card__specs">
-              <div class="product-card__spec">
-                <span class="product-card__spec-label">Dimensions</span>
-                <span class="product-card__spec-value">1024</span>
-              </div>
-              <div class="product-card__spec">
-                <span class="product-card__spec-label">Modality</span>
-                <span class="product-card__spec-value">Text + Image</span>
-              </div>
-              <div class="product-card__spec">
-                <span class="product-card__spec-label">MTEB</span>
-                <span class="product-card__spec-value">#1</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Rerank -->
-        <div class="product-card reveal-up">
-          <div class="product-card__image">
-            <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?w=760&h=400&fit=crop" alt="Rerank — Relevance model visualization" loading="lazy">
-          </div>
-          <div class="product-card__body">
-            <span class="product-card__tag">Relevance</span>
-            <h3 class="product-card__title">Rerank</h3>
-            <p class="product-card__desc">Dramatically improve search relevance by reordering results with deep semantic understanding of queries and documents.</p>
-            <div class="product-card__specs">
-              <div class="product-card__spec">
-                <span class="product-card__spec-label">MRR Gain</span>
-                <span class="product-card__spec-value">+40%</span>
-              </div>
-              <div class="product-card__spec">
-                <span class="product-card__spec-label">Latency</span>
-                <span class="product-card__spec-value">&lt;50ms</span>
-              </div>
-              <div class="product-card__spec">
-                <span class="product-card__spec-label">Throughput</span>
-                <span class="product-card__spec-value">1000/req</span>
-              </div>
-            </div>
+            <a href="analytics.html" class="btn btn--outline" style="margin-top:1rem; display:inline-block;">Explore analytics</a>
           </div>
         </div>
 
@@ -224,14 +218,14 @@ embeddings = co.<span class="fn">embed</span>(
 
       <div class="score-cards">
         <div class="score-card reveal-up">
-          <div class="score-ring" data-score="94.2">
+          <div class="score-ring" data-score="95">
             <svg viewBox="0 0 160 160">
               <circle class="score-ring__bg" cx="80" cy="80" r="70"></circle>
               <circle class="score-ring__fill" cx="80" cy="80" r="70"></circle>
             </svg>
-            <span class="score-ring__value">94.2%</span>
+            <span class="score-ring__value">95%</span>
           </div>
-          <span class="score-card__label">Benchmark</span>
+          <span class="score-card__label">Query Resolution</span>
           <span class="score-card__title">Accuracy</span>
         </div>
         <div class="score-card reveal-up">
@@ -242,8 +236,8 @@ embeddings = co.<span class="fn">embed</span>(
             </svg>
             <span class="score-ring__value">100%</span>
           </div>
-          <span class="score-card__label">Data Protection</span>
-          <span class="score-card__title">Privacy</span>
+          <span class="score-card__label">On-Premise Option</span>
+          <span class="score-card__title">Data Sovereignty</span>
         </div>
         <div class="score-card reveal-up">
           <div class="score-ring" data-score="99.99">
@@ -263,11 +257,11 @@ embeddings = co.<span class="fn">embed</span>(
   <!-- CTA -->
   <section class="section" style="text-align:center;">
     <div class="page-content reveal-up">
-      <h2 class="heading-lg">Ready to build?</h2>
+      <h2 class="heading-lg">Ready to transform your manufacturing?</h2>
       <div class="gold-divider" style="margin:1rem auto 2rem;"></div>
       <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
         <a href="developers.html" class="btn btn--primary">Get your API key</a>
-        <a href="contact.html" class="btn btn--outline">Talk to sales</a>
+        <a href="contact.html" class="btn btn--outline">Request a demo</a>
       </div>
     </div>
   </section>
@@ -276,26 +270,26 @@ embeddings = co.<span class="fn">embed</span>(
   <footer class="site-footer">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
-        <p>Building the future of enterprise AI — private, secure, and customizable.</p>
+        <a href="index.html" class="nav__logo">Virtus<span>Operandi</span></a>
+        <p>AI assistants for DELMIA Apriso and manufacturing operations — empowering developers and operators.</p>
       </div>
       <div class="footer-col">
         <h5>Products</h5>
         <ul>
-          <li><a href="command-r-plus.html">Command R+</a></li>
-          <li><a href="command-r.html">Command R</a></li>
-          <li><a href="embed-v4.html">Embed v4</a></li>
-          <li><a href="rerank.html">Rerank</a></li>
+          <li><a href="developer-assistant.html">Developer Assistant</a></li>
+          <li><a href="operator-assistant.html">Operator Assistant</a></li>
+          <li><a href="integrations.html">Integrations</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h5>Solutions</h5>
         <ul>
-          <li><a href="financial-services.html">Financial Services</a></li>
-          <li><a href="healthcare.html">Healthcare</a></li>
-          <li><a href="public-sector.html">Public Sector</a></li>
-          <li><a href="enterprise.html">Enterprise</a></li>
-          <li><a href="manufacturing.html">Manufacturing</a></li>
+          <li><a href="predictive-maintenance.html">Predictive Maintenance</a></li>
+          <li><a href="quality-management.html">Quality Management</a></li>
+          <li><a href="production-optimization.html">Production Optimization</a></li>
+          <li><a href="supply-chain.html">Supply Chain</a></li>
+          <li><a href="compliance.html">Compliance</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -317,7 +311,7 @@ embeddings = co.<span class="fn">embed</span>(
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 VirtusAI. All rights reserved.</span>
+      <span>&copy; 2026 VirtusOperandi. All rights reserved.</span>
       <div class="footer-bottom__links">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>

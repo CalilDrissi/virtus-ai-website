@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predictive Maintenance — VirtusOperandi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@200,300,400,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav nav--scrolled" id="nav">
+    <a href="index.html" class="nav__logo">Virtus<span>Operandi</span></a>
+    <div class="nav__links">
+      <a href="products.html">Products</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="developers.html">Developers</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="nav__cta">Get Started</a>
+    </div>
+    <div class="nav__hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="nav__mobile-menu" id="mobileMenu">
+    <a href="products.html">Products</a>
+    <a href="solutions.html">Solutions</a>
+    <a href="developers.html">Developers</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Get Started</a>
+  </div>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <p class="overline">Solutions</p>
+    <h1>Predictive Maintenance</h1>
+    <p>AI-powered equipment health monitoring for DELMIA Apriso — predict failures before they cause downtime.</p>
+  </section>
+
+  <div class="page-content">
+
+    <!-- Overview -->
+    <section class="section reveal-up">
+      <h2 class="heading-lg">Stop reacting. Start predicting.</h2>
+      <div class="gold-divider"></div>
+      <div class="content-section">
+        <p>Analyze sensor data, vibration patterns, temperature readings, and historical maintenance logs from DELMIA Apriso to predict equipment failures before they cause costly unplanned downtime. VirtusOperandi's predictive maintenance AI connects directly to OPC-UA and MQTT data sources on your shop floor, correlating real-time signals with Apriso's maintenance history to surface actionable predictions.</p>
+        <p>Our models are trained on manufacturing-specific failure patterns and continuously learn from your plant's unique operating conditions. The result: maintenance teams move from reactive break-fix to proactive, condition-based strategies that extend asset life and maximize production uptime.</p>
+      </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="section reveal-up">
+      <div class="stats-bar">
+        <div class="stat-item">
+          <div class="stat-item__value">60%</div>
+          <div class="stat-item__label">Less Unplanned Downtime</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-item__value">40%</div>
+          <div class="stat-item__label">Lower Maintenance Costs</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-item__value">72hr</div>
+          <div class="stat-item__label">Advance Warning</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works with Apriso -->
+    <section class="section reveal-up">
+      <div class="content-grid">
+        <div>
+          <h2>How it works with DELMIA Apriso</h2>
+          <p>VirtusOperandi integrates directly into your existing Apriso environment, ingesting maintenance work orders, equipment history, and real-time sensor data via OPC-UA and MQTT protocols. Our AI engine generates predictive models tailored to each asset class, learning normal operating envelopes and detecting early signs of degradation.</p>
+          <p>When the AI predicts an impending failure, it automatically creates maintenance work orders in Apriso with the recommended repair actions, required parts, and optimal scheduling window — keeping your teams one step ahead of equipment issues.</p>
+        </div>
+        <div class="info-card">
+          <h3>Apriso Integration Flow</h3>
+          <p>Sensor data streams via OPC-UA/MQTT feed into VirtusOperandi's prediction engine alongside Apriso maintenance history. Predictive models generate health scores for every monitored asset. When thresholds are crossed, automated work orders are created directly in Apriso's maintenance module with full traceability.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section class="section reveal-up">
+      <h2 class="heading-lg">Capabilities</h2>
+      <div class="gold-divider"></div>
+      <div class="card-grid">
+        <div class="info-card">
+          <h3>Anomaly Detection</h3>
+          <p>Continuously monitor sensor streams to detect subtle deviations from normal operating patterns before they escalate into critical failures.</p>
+        </div>
+        <div class="info-card">
+          <h3>MTBF/MTTR Prediction</h3>
+          <p>Accurately forecast mean time between failures and mean time to repair for every asset, enabling smarter spare parts planning and labor allocation.</p>
+        </div>
+        <div class="info-card">
+          <h3>Automated Work Orders</h3>
+          <p>Generate maintenance work orders directly in DELMIA Apriso when predictive thresholds are triggered, complete with recommended actions and parts lists.</p>
+        </div>
+        <div class="info-card">
+          <h3>Vibration Analysis</h3>
+          <p>Advanced frequency-domain analysis of vibration data to detect bearing wear, imbalance, misalignment, and looseness in rotating equipment.</p>
+        </div>
+        <div class="info-card">
+          <h3>Thermal Pattern Recognition</h3>
+          <p>Identify abnormal thermal signatures across electrical panels, motors, and process equipment using AI-powered pattern recognition on temperature data.</p>
+        </div>
+        <div class="info-card">
+          <h3>Remaining Useful Life</h3>
+          <p>Estimate how much operational life remains for critical components, allowing maintenance to be scheduled at the optimal point before failure.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Code Example -->
+    <section class="section reveal-up">
+      <h2 class="heading-lg">Sensor data analysis API</h2>
+      <div class="gold-divider"></div>
+      <p>Analyze equipment sensor data and get predictive maintenance insights with a single API call.</p>
+      <div class="code-block">
+<pre>
+POST /v1/maintenance/predict
+
+{
+  "equipment_id": "CNC-LATHE-042",
+  "apriso_asset_ref": "APR-EQ-2024-042",
+  "data_sources": [
+    {
+      "type": "opc-ua",
+      "endpoint": "opc.tcp://plc-floor3:4840",
+      "node_ids": ["ns=2;s=Vibration.X", "ns=2;s=Vibration.Y", "ns=2;s=Temp.Bearing"]
+    },
+    {
+      "type": "mqtt",
+      "topic": "plant/floor3/cnc042/sensors/#"
+    }
+  ],
+  "analysis_window": "7d",
+  "include_recommendations": true
+}
+
+// Response
+{
+  "equipment_id": "CNC-LATHE-042",
+  "health_score": 0.62,
+  "risk_level": "warning",
+  "predicted_failure": {
+    "component": "spindle_bearing",
+    "estimated_rul_hours": 168,
+    "confidence": 0.89,
+    "failure_mode": "inner_race_wear"
+  },
+  "recommendations": [
+    {
+      "action": "replace_spindle_bearing",
+      "priority": "high",
+      "optimal_window": "2026-03-20T06:00:00Z",
+      "estimated_duration_hours": 4,
+      "apriso_work_order": "WO-2026-03-1847"
+    }
+  ]
+}
+</pre>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section reveal-up">
+      <div class="info-card" style="text-align:center;">
+        <h2>Stop unplanned downtime before it starts</h2>
+        <p>See how VirtusOperandi's predictive maintenance AI integrates with your DELMIA Apriso environment to keep your production lines running.</p>
+        <div style="margin-top:2rem;">
+          <a href="contact.html" class="btn btn--primary">Request a Demo</a>
+          <a href="documentation.html" class="btn btn--outline">Read the Docs</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav__logo">Virtus<span>Operandi</span></a>
+        <p>AI assistants for DELMIA Apriso and manufacturing operations — empowering developers and operators.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="developer-assistant.html">Developer Assistant</a></li>
+          <li><a href="operator-assistant.html">Operator Assistant</a></li>
+          <li><a href="integrations.html">Integrations</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Solutions</h5>
+        <ul>
+          <li><a href="predictive-maintenance.html">Predictive Maintenance</a></li>
+          <li><a href="quality-management.html">Quality Management</a></li>
+          <li><a href="production-optimization.html">Production Optimization</a></li>
+          <li><a href="supply-chain.html">Supply Chain</a></li>
+          <li><a href="compliance.html">Compliance</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Developers</h5>
+        <ul>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="api-reference.html">API Reference</a></li>
+          <li><a href="sdks.html">SDKs</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 VirtusOperandi. All rights reserved.</span>
+      <div class="footer-bottom__links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="security.html">Security</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="scripts/pages.js"></script>
+
+</body>
+</html>
