@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Security — VirtusAI</title>
+  <title>Security — VirtusOperandi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@200,300,400,500&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <body>
 
 <nav class="nav nav--scrolled" id="nav">
-  <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+  <a href="index.html" class="nav__logo">Virtus<span>Operandi</span></a>
   <div class="nav__links">
     <a href="products.html">Products</a>
     <a href="solutions.html">Solutions</a>
@@ -34,7 +34,7 @@
 <section class="page-header">
   <p class="overline">Trust & Safety</p>
   <h1>Security</h1>
-  <p>Enterprise-grade security at every layer.</p>
+  <p>Manufacturing-grade security for your production environment.</p>
 </section>
 
 <div class="page-content">
@@ -43,73 +43,93 @@
   <section class="content-section reveal-up">
     <h2 class="heading-lg">Overview</h2>
     <div class="gold-divider"></div>
-    <p>Security is foundational to everything we build at VirtusAI. Our platform is designed from the ground up to meet the stringent requirements of regulated industries — from financial services and healthcare to government and defense. We apply defense-in-depth principles across every layer of our stack, from physical infrastructure and network architecture to application logic and data handling.</p>
-    <p>Our dedicated security team includes former practitioners from leading cloud providers, financial institutions, and government agencies. They work continuously to identify, assess, and mitigate risks, ensuring that our security posture evolves in step with the threat landscape. We maintain a comprehensive information security management system and conduct regular internal and external audits to validate our controls.</p>
+    <p>Security is foundational to everything we build at VirtusOperandi. Our platform is designed from the ground up to meet the stringent requirements of manufacturing environments — from automotive and aerospace to pharmaceuticals and food production. We apply defense-in-depth principles across every layer of our stack, with special attention to the unique challenges of operational technology (OT) networks, air-gapped facilities, and regulated production environments.</p>
+    <p>Our dedicated security team includes former practitioners from leading manufacturers, industrial automation companies, and cybersecurity firms specializing in OT security. They work continuously to identify, assess, and mitigate risks, ensuring that our security posture meets the demands of mission-critical production systems. Your production data never leaves your facility unless you explicitly configure cloud connectivity.</p>
     <p>We believe that trust is earned through transparency. This page provides an overview of our security practices, certifications, and commitments. Enterprise customers can request our full security documentation, including SOC 2 reports, penetration test summaries, and data processing agreements, through their account manager.</p>
   </section>
 
   <!-- Certifications -->
   <section class="content-section reveal-up">
-    <h2 class="heading-lg">Certifications & compliance</h2>
+    <h2 class="heading-lg">Certifications &amp; compliance</h2>
     <div class="gold-divider"></div>
     <div class="card-grid">
       <div class="info-card">
         <h3>SOC 2 Type II</h3>
-        <p>VirtusAI has completed a SOC 2 Type II audit conducted by an independent third-party auditor, covering the Security, Availability, and Confidentiality trust service criteria. Our report demonstrates that our controls have been operating effectively over a sustained observation period. Copies are available to customers and prospects under NDA.</p>
+        <p>VirtusOperandi has completed a SOC 2 Type II audit conducted by an independent third-party auditor, covering the Security, Availability, and Confidentiality trust service criteria. Our report demonstrates that our controls have been operating effectively over a sustained observation period. Copies are available to customers and prospects under NDA.</p>
       </div>
       <div class="info-card">
-        <h3>GDPR</h3>
-        <p>We are fully compliant with the General Data Protection Regulation. Our data processing agreements, privacy impact assessments, and cross-border transfer mechanisms — including Standard Contractual Clauses — ensure that European customer data is handled with the highest level of care and legal compliance.</p>
+        <h3>ISO 27001</h3>
+        <p>Our information security management system is certified to ISO/IEC 27001:2022. This certification validates our systematic approach to managing sensitive manufacturing data, including risk assessment, access control, incident management, and continuous improvement processes across all operations.</p>
       </div>
       <div class="info-card">
-        <h3>HIPAA</h3>
-        <p>VirtusAI supports HIPAA-compliant deployments for healthcare and life sciences customers. We execute Business Associate Agreements, implement required administrative, physical, and technical safeguards, and maintain audit trails for all access to protected health information processed through our platform.</p>
+        <h3>ISA/IEC 62443</h3>
+        <p>VirtusOperandi's on-premise deployment architecture is designed in accordance with ISA/IEC 62443 industrial automation and control systems security standards. Our deployment guides include zone and conduit models, security level assignments, and network segmentation requirements for integration with your OT environment.</p>
       </div>
       <div class="info-card">
-        <h3>FedRAMP</h3>
-        <p>We are actively pursuing FedRAMP authorization to serve U.S. federal agencies and contractors. Our government cloud environment is built on FedRAMP-authorized infrastructure with additional controls for data residency, personnel screening, and continuous monitoring aligned to NIST 800-53 requirements.</p>
+        <h3>FDA 21 CFR Part 11</h3>
+        <p>For pharmaceutical and life sciences manufacturers, VirtusOperandi supports FDA 21 CFR Part 11 compliance for electronic records and electronic signatures. Our platform provides audit trails, user authentication controls, and data integrity safeguards required for GxP-regulated production environments.</p>
       </div>
     </div>
   </section>
 
   <!-- Infrastructure Security -->
   <section class="content-section reveal-up">
-    <h2 class="heading-lg">Infrastructure security</h2>
+    <h2 class="heading-lg">Infrastructure &amp; deployment security</h2>
     <div class="gold-divider"></div>
     <div class="feature-list">
       <div class="feature-list__item">
+        <h3>On-Premise Deployment</h3>
+        <p>VirtusOperandi can be deployed entirely within your facility, behind your firewall, with no external connectivity required. Our on-premise runtime includes all AI models, the API gateway, and the analytics engine. Updates are delivered via secure, signed packages that can be applied during maintenance windows. Production data never leaves your network.</p>
+      </div>
+      <div class="feature-list__item">
+        <h3>Air-Gapped Environments</h3>
+        <p>For the most sensitive manufacturing environments, VirtusOperandi supports fully air-gapped deployments with no internet connectivity whatsoever. Models are pre-loaded, and the system operates autonomously. Offline licensing, local authentication, and manual update processes ensure full functionality without any external network dependency.</p>
+      </div>
+      <div class="feature-list__item">
+        <h3>OT/IT Network Segmentation</h3>
+        <p>Our deployment architecture respects the Purdue Model and ISA-95 network segmentation principles. VirtusOperandi components are designed to operate at the appropriate network level — the API gateway sits in the DMZ between IT and OT networks, while edge inference nodes can be deployed directly on the plant floor network with minimal attack surface and no inbound connections from external networks.</p>
+      </div>
+      <div class="feature-list__item">
         <h3>Encryption</h3>
-        <p>All data in transit is encrypted using TLS 1.3 with strong cipher suites. Data at rest is encrypted using AES-256 with keys managed through a dedicated hardware security module (HSM) infrastructure. Encryption keys are rotated automatically on a regular schedule, and customers on enterprise plans can bring their own encryption keys (BYOK) for additional control over their data.</p>
-      </div>
-      <div class="feature-list__item">
-        <h3>Access Control</h3>
-        <p>We enforce the principle of least privilege across our entire organization. All access to production systems requires multi-factor authentication, is logged immutably, and is reviewed quarterly. Role-based access controls ensure that engineers, support staff, and administrators can only access the resources necessary for their responsibilities. Customer data access requires explicit authorization through a documented break-glass procedure.</p>
-      </div>
-      <div class="feature-list__item">
-        <h3>Monitoring</h3>
-        <p>Our security operations center provides 24/7 monitoring of all infrastructure and application components. We aggregate logs from across the platform into a centralized SIEM, correlate events in real time, and use automated anomaly detection to identify potential threats. Critical alerts are escalated to on-call security engineers within minutes, and all incidents are tracked through a formal incident management workflow.</p>
-      </div>
-      <div class="feature-list__item">
-        <h3>Incident Response</h3>
-        <p>VirtusAI maintains a comprehensive incident response plan that is tested through regular tabletop exercises and simulated breach scenarios. In the event of a security incident, our response team follows a structured process for containment, eradication, recovery, and post-incident review. Affected customers are notified within 72 hours as required by GDPR, and within 24 hours for incidents involving PHI under HIPAA. We publish post-mortems for significant incidents to drive continuous improvement.</p>
+        <p>All data in transit is encrypted using TLS 1.3 with strong cipher suites. Data at rest is encrypted using AES-256 with keys managed through a dedicated hardware security module (HSM) infrastructure. For on-premise deployments, encryption keys are generated and stored locally within your facility. Customers on enterprise plans can bring their own encryption keys (BYOK) for additional control.</p>
       </div>
     </div>
   </section>
 
   <!-- Data Privacy -->
   <section class="content-section reveal-up">
-    <h2 class="heading-lg">Data privacy</h2>
+    <h2 class="heading-lg">Manufacturing data privacy</h2>
     <div class="gold-divider"></div>
-    <p>Customer data submitted through our API is processed solely to deliver the requested service and is never used to train, fine-tune, or improve VirtusAI's foundation models. We maintain strict tenant isolation at the infrastructure level — your data is logically separated from all other customers and cannot be accessed across account boundaries.</p>
-    <p>For customers with data residency requirements, we offer deployment options in multiple geographic regions, including the United States, European Union, United Kingdom, and Canada. Data does not leave your selected region unless you explicitly configure cross-region workflows. We also support virtual private cloud (VPC) deployments and private link connectivity for customers who require network-level isolation.</p>
-    <p>All customer data is subject to our data retention policy. API request content is not retained after processing unless you opt in to logging. When you delete data or close your account, we ensure that all associated data is permanently removed from our systems, including backups, within 90 days. For more details, please review our <a href="privacy.html">Privacy Policy</a>.</p>
+    <p>Production data, sensor telemetry, quality records, and manufacturing process information submitted through our API are processed solely to deliver the requested service and are never used to train, fine-tune, or improve VirtusOperandi's foundation models. We maintain strict tenant isolation — your data is logically and, in on-premise deployments, physically separated from all other customers.</p>
+    <p>For on-premise and air-gapped deployments, all manufacturing data remains within your facility at all times. For cloud deployments, we offer data residency options in multiple geographic regions, including the United States, European Union, and Asia Pacific. Data does not leave your selected region unless you explicitly configure cross-region workflows.</p>
+    <p>All access to manufacturing data is audit-logged with immutable records that satisfy FDA 21 CFR Part 11, GDPR, and ISA/IEC 62443 requirements. When you delete data or close your account, we ensure that all associated data is permanently removed from our systems, including backups, within 90 days. For more details, please review our <a href="privacy.html">Privacy Policy</a>.</p>
+  </section>
+
+  <!-- Access Control & Monitoring -->
+  <section class="content-section reveal-up">
+    <h2 class="heading-lg">Access control &amp; monitoring</h2>
+    <div class="gold-divider"></div>
+    <div class="feature-list">
+      <div class="feature-list__item">
+        <h3>Role-Based Access Control</h3>
+        <p>We enforce the principle of least privilege across our entire organization and within customer deployments. All access to production systems requires multi-factor authentication, is logged immutably, and is reviewed quarterly. The platform supports granular role-based access controls so that developers, operators, quality managers, and administrators can only access the resources appropriate to their responsibilities.</p>
+      </div>
+      <div class="feature-list__item">
+        <h3>Continuous Monitoring</h3>
+        <p>Our security operations center provides 24/7 monitoring of all cloud infrastructure and application components. For on-premise deployments, the VirtusOperandi platform includes a local monitoring dashboard with configurable alerts that integrate with your existing SIEM and OT security monitoring tools. Critical alerts are escalated immediately, and all incidents are tracked through a formal incident management workflow.</p>
+      </div>
+      <div class="feature-list__item">
+        <h3>Incident Response</h3>
+        <p>VirtusOperandi maintains a comprehensive incident response plan that is tested through regular tabletop exercises and simulated breach scenarios. In the event of a security incident, our response team follows a structured process for containment, eradication, recovery, and post-incident review. Affected customers are notified within 72 hours as required by GDPR, and within 24 hours for incidents involving regulated manufacturing data. We publish post-mortems for significant incidents to drive continuous improvement.</p>
+      </div>
+    </div>
   </section>
 
   <!-- Responsible Disclosure -->
   <section class="content-section reveal-up">
     <h2 class="heading-lg">Responsible disclosure</h2>
     <div class="gold-divider"></div>
-    <p>We value the work of independent security researchers and welcome reports of potential vulnerabilities in our platform. If you believe you have discovered a security issue, please report it to security@virtusai.com. Include a detailed description of the vulnerability, steps to reproduce, and any supporting evidence.</p>
+    <p>We value the work of independent security researchers and welcome reports of potential vulnerabilities in our platform. If you believe you have discovered a security issue, please report it to security@virtusoperandi.com. Include a detailed description of the vulnerability, steps to reproduce, and any supporting evidence.</p>
     <p>We commit to acknowledging receipt of your report within one business day and providing an initial assessment within five business days. We will work with you to understand and resolve the issue promptly and will keep you informed of our progress. We will not take legal action against researchers who report vulnerabilities in good faith and in accordance with this policy.</p>
     <p>We ask that you do not publicly disclose the vulnerability until we have had a reasonable opportunity to address it, do not access or modify data belonging to other users, and do not perform actions that could degrade the availability of our Services. Researchers who submit valid reports are eligible for recognition in our security hall of fame.</p>
   </section>
@@ -118,64 +138,64 @@
   <section class="content-section reveal-up" style="text-align:center;">
     <h2 class="heading-lg">Need more details?</h2>
     <div class="gold-divider"></div>
-    <p>Our security team is available to answer questions, provide documentation, and support your vendor assessment process.</p>
+    <p>Our security team is available to answer questions, provide documentation, and support your vendor assessment process for manufacturing environments.</p>
     <a href="contact.html" class="btn btn--primary">Contact Security Team</a>
   </section>
 
 </div>
 
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
-        <p>Building the future of enterprise AI — private, secure, and customizable.</p>
-      </div>
-      <div class="footer-col">
-        <h5>Products</h5>
-        <ul>
-          <li><a href="command-r-plus.html">Command R+</a></li>
-          <li><a href="command-r.html">Command R</a></li>
-          <li><a href="embed-v4.html">Embed v4</a></li>
-          <li><a href="rerank.html">Rerank</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Solutions</h5>
-        <ul>
-          <li><a href="financial-services.html">Financial Services</a></li>
-          <li><a href="healthcare.html">Healthcare</a></li>
-          <li><a href="public-sector.html">Public Sector</a></li>
-          <li><a href="enterprise.html">Enterprise</a></li>
-          <li><a href="manufacturing.html">Manufacturing</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Developers</h5>
-        <ul>
-          <li><a href="documentation.html">Documentation</a></li>
-          <li><a href="api-reference.html">API Reference</a></li>
-          <li><a href="sdks.html">SDKs</a></li>
-          <li><a href="community.html">Community</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Company</h5>
-        <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="careers.html">Careers</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav__logo">Virtus<span>Operandi</span></a>
+      <p>AI assistants for DELMIA Apriso and manufacturing operations — empowering developers and operators.</p>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 VirtusAI. All rights reserved.</span>
-      <div class="footer-bottom__links">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="security.html">Security</a>
-      </div>
+    <div class="footer-col">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="developer-assistant.html">Developer Assistant</a></li>
+        <li><a href="operator-assistant.html">Operator Assistant</a></li>
+        <li><a href="integrations.html">Integrations</a></li>
+        <li><a href="analytics.html">Analytics</a></li>
+      </ul>
     </div>
-  </footer>
+    <div class="footer-col">
+      <h5>Solutions</h5>
+      <ul>
+        <li><a href="predictive-maintenance.html">Predictive Maintenance</a></li>
+        <li><a href="quality-management.html">Quality Management</a></li>
+        <li><a href="production-optimization.html">Production Optimization</a></li>
+        <li><a href="supply-chain.html">Supply Chain</a></li>
+        <li><a href="compliance.html">Compliance</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Developers</h5>
+      <ul>
+        <li><a href="documentation.html">Documentation</a></li>
+        <li><a href="api-reference.html">API Reference</a></li>
+        <li><a href="sdks.html">SDKs</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 VirtusOperandi. All rights reserved.</span>
+    <div class="footer-bottom__links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="security.html">Security</a>
+    </div>
+  </div>
+</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>

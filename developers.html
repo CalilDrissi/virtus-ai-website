@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Developers — VirtusAI</title>
+  <title>Developers — VirtusOperandi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@200,300,400,500&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <body>
 
 <nav class="nav nav--scrolled" id="nav">
-  <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
+  <a href="index.html" class="nav__logo">Virtus<span>Operandi</span></a>
   <div class="nav__links">
     <a href="products.html">Products</a>
     <a href="solutions.html">Solutions</a>
@@ -33,8 +33,8 @@
 
 <section class="page-header">
   <p class="overline">Developers</p>
-  <h1>Build with VirtusAI</h1>
-  <p>Powerful APIs, comprehensive SDKs, and world-class documentation — everything you need to ship AI-powered applications.</p>
+  <h1>Build on VirtusOperandi</h1>
+  <p>Apriso developer tools, manufacturing AI APIs, and comprehensive SDKs — everything you need to integrate intelligent manufacturing into your applications.</p>
   <div class="page-header__actions">
     <a href="#quickstart" class="btn btn--primary">Get your API key</a>
     <a href="#quickstart" class="btn btn--outline">Read the docs</a>
@@ -54,39 +54,98 @@
             <div class="feature-list__bullet">1</div>
             <div class="feature-list__text">
               <h4>Install SDK</h4>
-              <p>Install the VirtusAI SDK for your language of choice using your preferred package manager.</p>
+              <p>Install the VirtusOperandi SDK for Python, Node.js, .NET, or Java using your preferred package manager.</p>
             </div>
           </div>
           <div class="feature-list__item">
             <div class="feature-list__bullet">2</div>
             <div class="feature-list__text">
-              <h4>Authenticate</h4>
-              <p>Import the client and initialize it with your API key from the VirtusAI dashboard.</p>
+              <h4>Configure Apriso Connection</h4>
+              <p>Point the SDK at your DELMIA Apriso instance and authenticate with your VirtusOperandi API key.</p>
             </div>
           </div>
           <div class="feature-list__item">
             <div class="feature-list__bullet">3</div>
             <div class="feature-list__text">
-              <h4>Make first call</h4>
-              <p>Send your first request to the API and start generating responses, embeddings, or reranked results.</p>
+              <h4>Query Manufacturing AI</h4>
+              <p>Send your first request — generate MboCommands, query production data in natural language, or analyze equipment health.</p>
             </div>
           </div>
         </div>
       </div>
       <div class="code-block">
 <pre><span class="cm"># Install</span>
-pip install virtus-ai
+pip install virtusoperandi
 
-<span class="cm"># Authenticate</span>
-<span class="kw">from</span> virtus <span class="kw">import</span> Client
-co = Client(<span class="str">"YOUR_API_KEY"</span>)
+<span class="cm"># Connect to Apriso + VirtusOperandi</span>
+<span class="kw">from</span> virtusoperandi <span class="kw">import</span> Client
 
-<span class="cm"># Generate</span>
-response = co.<span class="fn">chat</span>(
-    model=<span class="str">"command-r-plus"</span>,
-    message=<span class="str">"Summarize the key risks"</span>,
-    documents=risk_reports
+vo = Client(
+    api_key=<span class="str">"YOUR_API_KEY"</span>,
+    apriso_url=<span class="str">"https://apriso.yourplant.com"</span>
+)
+
+<span class="cm"># Generate an MboCommand</span>
+result = vo.<span class="fn">assist</span>(
+    context=<span class="str">"apriso-developer"</span>,
+    message=<span class="str">"Create a query to get WIP
+    counts by production line"</span>
+)
+
+<span class="cm"># Natural language production query</span>
+data = vo.<span class="fn">query</span>(
+    question=<span class="str">"What was the OEE for
+    Line 3 last shift?"</span>,
+    source=<span class="str">"apriso-production"</span>
 )</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Documentation -->
+  <section class="section reveal-up">
+    <h2 class="heading-lg">Documentation</h2>
+    <div class="gold-divider"></div>
+    <div class="card-grid">
+      <div class="info-card">
+        <h3>Apriso Integration Guide</h3>
+        <p>Step-by-step guide to connecting VirtusOperandi to your DELMIA Apriso environment — authentication, data mapping, FlexNet screen integration, and MboCommand workflows.</p>
+      </div>
+      <div class="info-card">
+        <h3>Developer Assistant Docs</h3>
+        <p>Complete reference for the Developer Assistant API — MboCommand generation, FlexNet validation, code review, and 3DEXPERIENCE platform integration patterns.</p>
+      </div>
+      <div class="info-card">
+        <h3>Operator Assistant Docs</h3>
+        <p>Embed the Operator Assistant into your shop floor applications — natural language queries, guided troubleshooting, work instruction delivery, and operator context management.</p>
+      </div>
+      <div class="info-card">
+        <h3>On-Premise Deployment</h3>
+        <p>Air-gapped and on-premise deployment guide. Network configuration, container orchestration, ISA/IEC 62443 compliance, and performance tuning for manufacturing environments.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- API Reference -->
+  <section class="section reveal-up">
+    <h2 class="heading-lg">API Reference</h2>
+    <div class="gold-divider"></div>
+    <div class="card-grid">
+      <div class="info-card">
+        <h3>Developer Assist</h3>
+        <p>Generate, validate, and optimize MboCommands, FlexNet configurations, and Apriso customizations with manufacturing-aware AI endpoints.</p>
+      </div>
+      <div class="info-card">
+        <h3>Operator Query</h3>
+        <p>Natural language query endpoints for production data, equipment status, quality metrics, and SOP lookups — designed for shop floor response times.</p>
+      </div>
+      <div class="info-card">
+        <h3>Analytics &amp; Predictions</h3>
+        <p>Manufacturing intelligence APIs for OEE analysis, predictive maintenance scoring, quality prediction, and production optimization recommendations.</p>
+      </div>
+      <div class="info-card">
+        <h3>Integrations</h3>
+        <p>Webhooks, event streams, and batch APIs for connecting VirtusOperandi to your broader manufacturing ecosystem — ERP, PLM, SCADA, and historian systems.</p>
       </div>
     </div>
   </section>
@@ -98,52 +157,55 @@ response = co.<span class="fn">chat</span>(
     <div class="card-grid">
       <div class="info-card">
         <h3>Python</h3>
-        <p>Our most popular SDK. Full async support, type hints, and seamless integration with pandas and NumPy.</p>
+        <p>Full async support, type hints, and integration with pandas for manufacturing data analysis. The most popular SDK for data science and automation workflows.</p>
       </div>
       <div class="info-card">
         <h3>Node.js</h3>
-        <p>First-class TypeScript support with streaming, automatic retries, and built-in request validation.</p>
+        <p>TypeScript-first SDK with streaming support, automatic retries, and built-in request validation. Ideal for web-based operator interfaces and dashboards.</p>
       </div>
       <div class="info-card">
-        <h3>Go</h3>
-        <p>Lightweight, idiomatic Go client with context support, connection pooling, and zero external dependencies.</p>
+        <h3>.NET</h3>
+        <p>Native .NET SDK for seamless integration with Apriso's .NET-based architecture. Supports .NET 6+, async/await patterns, and Windows service deployment.</p>
       </div>
       <div class="info-card">
         <h3>Java</h3>
-        <p>Enterprise-grade Java SDK with builder patterns, comprehensive logging, and Spring Boot integration.</p>
+        <p>Enterprise-grade Java SDK with builder patterns, comprehensive logging, and Spring Boot integration. Designed for MES middleware and enterprise service bus architectures.</p>
       </div>
     </div>
   </section>
 
-  <!-- API Capabilities -->
+  <!-- Community -->
   <section class="section reveal-up">
-    <h2 class="heading-lg">API Capabilities</h2>
+    <h2 class="heading-lg">Community</h2>
     <div class="gold-divider"></div>
     <div class="card-grid">
       <div class="info-card">
-        <h3>Chat &amp; Generation</h3>
-        <p>Generate human-quality text with grounded responses, citations, and multi-turn conversation support.</p>
+        <h3>Manufacturing AI Forum</h3>
+        <p>Connect with other manufacturing AI developers. Share Apriso integration patterns, troubleshoot deployments, and discuss best practices for shop floor AI.</p>
       </div>
       <div class="info-card">
-        <h3>Embeddings</h3>
-        <p>Convert text into high-dimensional vectors for semantic search, clustering, and classification tasks.</p>
+        <h3>Open Source</h3>
+        <p>Contribute to and use our open-source tools — Apriso connectors, FlexNet utilities, manufacturing data pipelines, and sample applications on GitHub.</p>
       </div>
       <div class="info-card">
-        <h3>Reranking</h3>
-        <p>Improve search relevance by reordering results based on semantic similarity to the original query.</p>
+        <h3>Webinars &amp; Events</h3>
+        <p>Monthly technical deep-dives on manufacturing AI topics — from MboCommand optimization to predictive maintenance model training and deployment strategies.</p>
       </div>
       <div class="info-card">
-        <h3>Fine-tuning</h3>
-        <p>Customize models on your proprietary data to boost accuracy for domain-specific workflows and terminology.</p>
+        <h3>Partner Program</h3>
+        <p>System integrators and MES consultants — join our partner program for early access, co-development opportunities, and technical enablement resources.</p>
       </div>
     </div>
   </section>
 
   <!-- CTA -->
   <section class="section reveal-up" style="text-align:center;">
-    <h2 class="heading-lg">Ready to start building?</h2>
+    <h2 class="heading-lg">Ready to build with manufacturing AI?</h2>
     <div class="gold-divider"></div>
-    <a href="contact.html" class="btn btn--primary">Get Started</a>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="contact.html" class="btn btn--primary">Get your API key</a>
+      <a href="contact.html" class="btn btn--outline">Talk to our team</a>
+    </div>
   </section>
 
 </div>
@@ -151,26 +213,26 @@ response = co.<span class="fn">chat</span>(
   <footer class="site-footer">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="nav__logo">Virtus<span>AI</span></a>
-        <p>Building the future of enterprise AI — private, secure, and customizable.</p>
+        <a href="index.html" class="nav__logo">Virtus<span>Operandi</span></a>
+        <p>AI assistants for DELMIA Apriso and manufacturing operations — empowering developers and operators.</p>
       </div>
       <div class="footer-col">
         <h5>Products</h5>
         <ul>
-          <li><a href="command-r-plus.html">Command R+</a></li>
-          <li><a href="command-r.html">Command R</a></li>
-          <li><a href="embed-v4.html">Embed v4</a></li>
-          <li><a href="rerank.html">Rerank</a></li>
+          <li><a href="developer-assistant.html">Developer Assistant</a></li>
+          <li><a href="operator-assistant.html">Operator Assistant</a></li>
+          <li><a href="integrations.html">Integrations</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h5>Solutions</h5>
         <ul>
-          <li><a href="financial-services.html">Financial Services</a></li>
-          <li><a href="healthcare.html">Healthcare</a></li>
-          <li><a href="public-sector.html">Public Sector</a></li>
-          <li><a href="enterprise.html">Enterprise</a></li>
-          <li><a href="manufacturing.html">Manufacturing</a></li>
+          <li><a href="predictive-maintenance.html">Predictive Maintenance</a></li>
+          <li><a href="quality-management.html">Quality Management</a></li>
+          <li><a href="production-optimization.html">Production Optimization</a></li>
+          <li><a href="supply-chain.html">Supply Chain</a></li>
+          <li><a href="compliance.html">Compliance</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -192,7 +254,7 @@ response = co.<span class="fn">chat</span>(
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 VirtusAI. All rights reserved.</span>
+      <span>&copy; 2026 VirtusOperandi. All rights reserved.</span>
       <div class="footer-bottom__links">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
